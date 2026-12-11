@@ -1,5 +1,5 @@
 import math, sys
-import numpy as np, trimesh
+import numpy as np, trimesh, manifold3d
 from manifold3d import Manifold, CrossSection
 OUT=sys.argv[1]; SEG=180
 def save(m,name):
@@ -56,7 +56,37 @@ def blattstuetze():
     m=ast(main)+ast(a1)+ast(a2)+ast([(-2,130,4.5),(-14,150,2.2)])
     m=m.trim_by_plane((0,0,1),-1.8)  # flache Unterseite
     return m.translate((0,0,1.8)).scale((1,0.8,1))  # passt gerade aufs A1-Bett
-save(pot(150,70,4),'01_knollenbox_D150_H70_vase')
+def knollengitter(D_in=148, t=2.5, pitch=9.0, hole=6.0, seats=7, seat_id=32, seat_h=6, leg_r=58, legs=6, peg=6.0, tube_d=17):
+    R=D_in/2-1.0
+    plate=cyl(t,R)
+    # Lochraster
+    n=int(R/pitch)+1
+    holes=[]
+    seat_pos=[(0,0)]+[(40*math.cos(2*math.pi*i/(seats-1)),40*math.sin(2*math.pi*i/(seats-1))) for i in range(seats-1)]
+    leg_pos=[(leg_r*math.cos(2*math.pi*i/legs+0.26),leg_r*math.sin(2*math.pi*i/legs+0.26)) for i in range(legs)]
+    tube_pos=(R-tube_d/2-3,0) ; tube_pos=(tube_pos[0]*math.cos(0.26*2),tube_pos[0]*math.sin(0.26*2))
+    keep=[(p,peg/2+4) for p in leg_pos]+[(tube_pos,tube_d/2+3)]
+    for i in range(-n,n+1):
+        for j in range(-n,n+1):
+            x,y=i*pitch,j*pitch
+            if math.hypot(x,y)>R-6: continue
+            if any(math.hypot(x-px,y-py)<rr+hole/2 for (px,py),rr in keep): continue
+            holes.append(Manifold.cube((hole,hole,t+2),True).translate((x,y,t/2)))
+    plate-=Manifold.batch_boolean(holes,manifold3d.OpType.Add) if False else sum(holes[1:],holes[0])
+    for (x,y) in seat_pos:   # Ringe als Knollenmulden, offen für Drainage
+        plate+=(cyl(seat_h,seat_id/2+1.6,seat_id/2+1.6)-cyl(seat_h+1,seat_id/2)).translate((x,y,t))
+    for (x,y) in leg_pos: plate-=cyl(t+2,peg/2+0.15).translate((x,y,-1))
+    plate-=cyl(t+2,tube_d/2+0.3).translate((tube_pos[0],tube_pos[1],-1))
+    # Griffnasen
+    for a in (0.0+math.pi/2, math.pi*1.5):
+        plate+=(cyl(t,6)).translate((R*0.0+ (R-8)*math.cos(a),(R-8)*math.sin(a),0))+Manifold.cube((4,16,12),True).rotate((0,0,math.degrees(a))).translate(((R-10)*math.cos(a),(R-10)*math.sin(a),t+6))
+    return plate
+def gitterfuss(h=25, peg=6.0, d=12):
+    return cyl(h,d/2)+cyl(t_peg:=2.4,peg/2-0.1).translate((0,0,h))
+def giessrohr(h=95, d=17, wall=1.6):
+    return cyl(h,d/2-0.3)-cyl(h+2,d/2-0.3-wall).translate((0,0,-1))-Manifold.cube((6,30,10),True).translate((0,0,4))
+
+save(pot(150,100,4),'01_knollenbox_D150_H100_vase')
 save(lid(150,8),'02_deckel_knollenbox')
 save(pot(75,90,3),'03_einzelbecher_D75_H90_vase')
 save(lid(75,4),'04_deckel_einzelbecher')
@@ -65,3 +95,6 @@ save(pot(110,120,4),'06_zwischentopf_D110_H120_vase')
 save(stabfuss(140,40),'07_moosstabfuss_D140_stab40')
 save(etikett(),'08_steckeetikett')
 save(blattstuetze(),'09_blattstuetze_ast_PLAwood')
+save(knollengitter(),'10_knollengitter_D148')
+save(gitterfuss(),'11_gitterfuss_25mm_6x')
+save(giessrohr(),'12_giessrohr_D17_H95')
