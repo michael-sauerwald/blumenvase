@@ -47,6 +47,33 @@ Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserrese
 | ![](img/10_knollengitter_D148.png) | ![](img/11_gitterfuss_25mm_6x.png) | ![](img/12_giessrohr_D17_H95.png) |
 | ![](img/13_topf_D240_H240_vase.png) | ![](img/14_sockel_D240_PLAwood.png) | ![](img/15_randring_D240.png) |
 
+## Material und Druckzeit pro Teil
+
+> **Schätzung**, nicht im Slicer berechnet: Die Werte stammen aus dem Modellvolumen und den empfohlenen Einstellungen (0,6er-Düse, 0,3 mm Schichthöhe, Vasenmodus 20–28 mm/s). Rechne mit ±20 %. Bambu Studio zeigt dir nach dem Slicen die genauen Werte.
+
+| Teil | Material | Filament | Druckzeit | Epoxid |
+|---|---|---|---|---|
+| Testzylinder | PETG | ~15 g | ~28 min | – |
+| Topf Ø140 | PETG | ~86 g | ~2 h 23 min | ~35 g |
+| Topf Ø180 | PETG | ~212 g | ~6 h 38 min | ~70 g |
+| 01 Knollenbox | PETG | ~78 g | ~2 h 07 min | ~40 g |
+| 02 Deckel Knollenbox | PETG | ~31 g | ~1 h 47 min | – |
+| 03 Einzelbecher | PETG | ~30 g | ~54 min | ~15 g |
+| 04 Deckel Einzelbecher | PETG | ~17 g | ~1 h 01 min | – |
+| 05 Stopfen (je Stück) | PETG | <1 g | ~1 min (+ 5 min Aufheizen pro Druckplatte) | – |
+| 06 Zwischentopf | PETG | ~60 g | ~1 h 42 min | ~30 g |
+| 07 Moosstab-Fuß | PETG | ~46 g | ~2 h 34 min | – |
+| 08 Steck-Etikett | PETG | ~5 g | ~23 min | – |
+| 09 Blattstütze | PLA Wood | ~14 g | ~53 min | ~5 g |
+| 10 Knollengitter | PETG | ~25 g | ~1 h 27 min | – |
+| 11 Gitterfuß (je Stück) | PETG | ~4 g | ~12 min (+ 5 min Aufheizen pro Druckplatte) | – |
+| 12 Gießrohr | PETG | ~9 g | ~34 min | – |
+| 13 Topf Ø240 | PETG | ~319 g | ~9 h 44 min | ~110 g |
+| 14 Sockel Ø240 | PLA Wood | ~186 g | ~11 h 00 min | ~25 g |
+| 15 Randring Ø240 | PETG | ~21 g | ~1 h 15 min | – |
+
+**Komplettes Set** (alle Teile je einmal, dazu 12 Stopfen, 6 Füße und 4 Etiketten, ohne Testzylinder): ca. **1,0 kg PETG** und **ca. 200 g PLA Wood**. Die Druckzeit liegt bei ca. **45 Stunden**, die drei großen Töpfe und der Sockel machen davon gut 30 Stunden aus. Epoxid brauchst du ca. **330 g**, deine 500 g reichen also für das ganze Set. Kleinteile wie Stopfen, Füße und Etiketten am besten gemeinsam auf eine Platte legen, dann fällt das Aufheizen nur einmal an.
+
 ## Der größte Topf: Ø240 × 240 mit Sockel
 
 ![Größter Topf mit Sockel](renders/groesster_topf_mit_sockel.png)
