@@ -25,7 +25,7 @@ Möglichst durchsichtige Pflanzgefäße aus **transluzentem PETG**, gedruckt im 
 <div class="card"><b>Teile</b><br>Topf Ø110 × 120 · Etikett</div></div>
 <div class="stage" data-n="IV"><div><h3>Endtopf</h3><div class="latin">Stadium maturum · ausgewachsen</div>
 <p>Die große Alocasia steht im Topf Ø140 oder Ø180 mit Randwulst. Bei Bedarf hält der Moosstab-Fuß einen Stab, und die Blattstütze aus PLA Wood stützt schwere Blätter.</p></div>
-<div class="card"><b>Teile</b><br>Topf Ø140 × 130 oder Ø180 × 220 · Moosstab-Fuß · Blattstütze</div></div>
+<div class="card"><b>Teile</b><br>Topf Ø140, Ø180 oder Ø240 mit Holzsockel und Randring · Moosstab-Fuß · Blattstütze</div></div>
 </div>
 
 ## Schnellstart

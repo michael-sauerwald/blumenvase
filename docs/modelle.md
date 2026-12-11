@@ -24,6 +24,9 @@ Klicke links auf ein Teil. Mit der Maus drehst du es, mit dem Mausrad zoomst du.
 <li data-f="models/set/10_knollengitter_D148.stl" data-wood="0">Knollengitter</li>
 <li data-f="models/set/11_gitterfuss_25mm_6x.stl" data-wood="0">Gitterfuß</li>
 <li data-f="models/set/12_giessrohr_D17_H95.stl" data-wood="0">Gießrohr</li>
+<li data-f="models/set/13_topf_D240_H240_vase.stl" data-wood="0">Topf Ø240 × 240</li>
+<li data-f="models/set/14_sockel_D240_PLAwood.stl" data-wood="1">Sockel Ø240 (PLA Wood)</li>
+<li data-f="models/set/15_randring_D240.stl" data-wood="1">Randring Ø240</li>
 </ul>
 <div id="stage3d"><div id="info"></div></div>
 </div>

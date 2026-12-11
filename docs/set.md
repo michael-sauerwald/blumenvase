@@ -22,6 +22,9 @@ title: Set & Ablauf
 | 10 Knollengitter (7 Ringmulden, Lochraster) | [10_knollengitter_D148.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/10_knollengitter_D148.stl) | Ø146 × 14,5 | normal |
 | 11 Gitterfuß (6× drucken) | [11_gitterfuss_25mm_6x.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/11_gitterfuss_25mm_6x.stl) | Ø12 × 27 | normal |
 | 12 Gießrohr zum Reservoir | [12_giessrohr_D17_H95.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/12_giessrohr_D17_H95.stl) | Ø16 × 95 | normal |
+| 13 Topf groß+ (mit Randwulst) | [13_topf_D240_H240_vase.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/13_topf_D240_H240_vase.stl) | Ø246 × 240 | Vasenmodus |
+| 14 Schalensockel mit Griffmulden | [14_sockel_D240_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/14_sockel_D240_PLAwood.stl) | Ø251 × 40 | normal, PLA Wood oder PETG |
+| 15 Randring (unter den Wulst) | [15_randring_D240.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/15_randring_D240.stl) | Ø249 × 10 | normal, PLA Wood oder PETG |
 
 ## Ablauf: Knolle → Pflanze
 
@@ -42,3 +45,17 @@ Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserrese
 | ![](img/04_deckel_einzelbecher.png) | ![](img/05_stopfen_lueftung.png) | ![](img/06_zwischentopf_D110_H120_vase.png) |
 | ![](img/07_moosstabfuss_D140_stab40.png) | ![](img/08_steckeetikett.png) | ![](img/09_blattstuetze_ast_PLAwood.png) |
 | ![](img/10_knollengitter_D148.png) | ![](img/11_gitterfuss_25mm_6x.png) | ![](img/12_giessrohr_D17_H95.png) |
+| ![](img/13_topf_D240_H240_vase.png) | ![](img/14_sockel_D240_PLAwood.png) | ![](img/15_randring_D240.png) |
+
+## Der größte Topf: Ø240 × 240 mit Sockel
+
+![Größter Topf mit Sockel](renders/groesster_topf_mit_sockel.png)
+
+Mehr passt in den A1 (256 × 256 × 256 mm) nicht hinein. Der Sockel ist mit Ø251 mm das breiteste Teil und lässt nur knapp 2,5 mm Rand pro Seite. Deshalb in Bambu Studio mittig platzieren und keinen Brim verwenden.
+
+Eine einzelne Wand von 1,1 mm ist bei 24 cm Durchmesser und nassem Moos die Schwachstelle. So wird der Topf trotzdem stabil:
+- **Schalensockel** (PLA Wood oder PETG, 40 mm hoch, 5 mm Wand): Er umfasst Boden und untere Kante, nimmt das Gewicht auf und dient zugleich als Untersetzer. Durch die zwei Griffmulden trägst du den Topf am Sockel, nie am Rand.
+- **Randring:** Er wird von unten über den Topf geschoben, bis er unter dem Randwulst sitzt, und verhindert, dass die Öffnung oval wird.
+- **Epoxid:** außen 2 Schichten plus eine zusätzliche Schicht unten und am Rand, wie beim 18er Topf. Verbrauch ca. 110 g.
+- Druck wie beim 18er: 1,1 mm Linienbreite, 0,3 mm Schichthöhe, 20 mm/s. Das dauert etwa 6–7 Stunden.
+- PLA Wood muss wie die Blattstütze mit Epoxid versiegelt werden, weil im Sockel Feuchtigkeit stehen kann.

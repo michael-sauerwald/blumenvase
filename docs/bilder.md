@@ -9,6 +9,8 @@ title: Bilder
 
 ![Großer Topf](renders/grosser_topf_alocasia.png)
 
+![Größter Topf mit Sockel](renders/groesster_topf_mit_sockel.png)
+
 ![Knollenbox mit Gitter](renders/knollenbox_mit_gitter.png)
 
 ![Set-Aufstellung](renders/set_aufstellung.png)

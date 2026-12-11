@@ -86,6 +86,18 @@ def gitterfuss(h=25, peg=6.0, d=12):
 def giessrohr(h=95, d=17, wall=1.6):
     return cyl(h,d/2-0.3)-cyl(h+2,d/2-0.3-wall).translate((0,0,-1))-Manifold.cube((6,30,10),True).translate((0,0,4))
 
+# --- Größter Topf + Stabilisierung (separat aufrufbar) ---
+def sockel(D_pot=240, h=40, wall=5.0, floor=3.0, clr=0.4, grip_w=70, grip_h=16, grip_d=3.0):
+    ri=D_pot/2+clr; ro=ri+wall
+    m=cyl(h,ro)-cyl(h,ri).translate((0,0,floor))
+    m-=Manifold.cylinder(3.01, ri, ri+1.5, SEG).translate((0,0,h-3))  # Fase oben zum Einsetzen
+    for a in (0,180):  # Griffmulden aussen
+        g=Manifold.cube((grip_d*2,grip_w,grip_h),True).translate((ro,0,h*0.55)).rotate((0,0,a))
+        m-=g
+    return m
+def randring(D_pot=240, h=10, wall=4.0, clr=0.4):
+    ri=D_pot/2+clr; return cyl(h,ri+wall)-cyl(h+2,ri).translate((0,0,-1))
+
 save(pot(150,100,4),'01_knollenbox_D150_H100_vase')
 save(lid(150,8),'02_deckel_knollenbox')
 save(pot(75,90,3),'03_einzelbecher_D75_H90_vase')
@@ -98,3 +110,6 @@ save(blattstuetze(),'09_blattstuetze_ast_PLAwood')
 save(knollengitter(),'10_knollengitter_D148')
 save(gitterfuss(),'11_gitterfuss_25mm_6x')
 save(giessrohr(),'12_giessrohr_D17_H95')
+save(pot(240,240,7,lip=3),'13_topf_D240_H240_vase')
+save(sockel(),'14_sockel_D240_PLAwood')
+save(randring(),'15_randring_D240')
