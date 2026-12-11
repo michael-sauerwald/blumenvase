@@ -3,10 +3,6 @@ layout: default
 title: Set & Ablauf
 ---
 
-[Start](./) · [Set & Ablauf](set.html) · [Druckeinstellungen](druck.html) · [Epoxid](epoxid.html) · [Bilder](bilder.html) · [Modelle anpassen](anpassen.html)
-
----
-
 ## Inhalt
 
 | Teil | Datei | Maße (mm) | Druckart |

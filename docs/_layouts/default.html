@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }} · {{ site.title }}</title>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="icon" href="{{ '/assets/leaf.svg' | relative_url }}">
+</head><body>
+<header class="site"><div class="wrap">
+<img src="{{ '/assets/leaf.svg' | relative_url }}" alt="">
+<a class="brand" href="{{ '/' | relative_url }}">Blumenvase<small>Ein botanisches Journal · Alocasia in PETG &amp; Epoxid</small></a>
+<nav>
+{% assign items = "index.html|Start,set.html|Set & Ablauf,modelle.html|3D-Modelle,druck.html|Druck,epoxid.html|Epoxid,bilder.html|Bilder,anpassen.html|Anpassen" | split: "," %}
+{% for it in items %}{% assign p = it | split: "|" %}<a href="{{ p[0] | relative_url }}" {% if page.url == '/' and p[0]=='index.html' %}class="on"{% elsif page.url contains p[0] %}class="on"{% endif %}>{{ p[1] }}</a>{% endfor %}
+</nav></div></header>
+<main><div class="wrap">
+{{ content }}
+</div></main>
+<footer><div class="wrap">Gedruckt auf einem Bambu Lab A1 · 0,6-mm-Düse · transluzentes PETG · Renderings sind Visualisierungen, keine Fotos · <a href="https://github.com/michael-sauerwald/blumenvase">Quelltext auf GitHub</a></div></footer>
+</body></html>

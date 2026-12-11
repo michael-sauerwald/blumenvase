@@ -3,10 +3,6 @@ layout: default
 title: Epoxid-Beschichtung
 ---
 
-[Start](./) · [Set & Ablauf](set.html) · [Druckeinstellungen](druck.html) · [Epoxid](epoxid.html) · [Bilder](bilder.html) · [Modelle anpassen](anpassen.html)
-
----
-
 ## Epoxid-Nachbehandlung
 
 Verwendetes Harz: **SANAAA Epoxidharz transparent, 1:1, 500 g** (Beschichtungsharz). Ein Datenblatt mit Topfzeit, Aushärtezeit und UV-Angaben war online nicht zu finden. Die Zeiten unten sind übliche Werte für 1:1-Beschichtungsharze. **Die Angaben auf der Packung haben Vorrang.**

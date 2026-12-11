@@ -3,10 +3,6 @@ layout: default
 title: Bilder
 ---
 
-[Start](./) · [Set & Ablauf](set.html) · [Druckeinstellungen](druck.html) · [Epoxid](epoxid.html) · [Bilder](bilder.html) · [Modelle anpassen](anpassen.html)
-
----
-
 # Bilder
 
 > **Hinweis:** Die Renderings sind computergenerierte Visualisierungen (Blender/Cycles), keine Fotos echter Drucke. Pflanzen, Moos und Knollen sind vereinfacht.

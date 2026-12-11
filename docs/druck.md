@@ -3,10 +3,6 @@ layout: default
 title: Druckeinstellungen
 ---
 
-[Start](./) · [Set & Ablauf](set.html) · [Druckeinstellungen](druck.html) · [Epoxid](epoxid.html) · [Bilder](bilder.html) · [Modelle anpassen](anpassen.html)
-
----
-
 ## Druckeinstellungen (Bambu Studio, 0,6-mm-Düse)
 
 | Einstellung | Kleine Teile / Ø140 | Großer Topf Ø180 |

@@ -3,10 +3,6 @@ layout: default
 title: Modelle anpassen
 ---
 
-[Start](./) · [Set & Ablauf](set.html) · [Druckeinstellungen](druck.html) · [Epoxid](epoxid.html) · [Bilder](bilder.html) · [Modelle anpassen](anpassen.html)
-
----
-
 ## Modelle anpassen
 
 ```bash
