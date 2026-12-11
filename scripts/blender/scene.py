@@ -135,24 +135,32 @@ def fill(D,wall,z0,stones_top,water_top,moss_top,mats,x=0,y=0,stones=True):
     o.data.materials.append(mats['moos']); objs.append(o)
     return objs
 
-def leaf(name,L,W,mat,vein_mat):
-    nu,nv=24,40; verts=[];faces=[]
-    for j in range(nv+1):
-        v=j/nv
-        # v=0 Basis (mit Lappen), v=1 Spitze
-        w=W*(math.sin(math.pi*min(1,(v*0.95+0.05)))**0.7)*(1.15-0.6*v)
-        yb=v*L - (0.22*L*(1-v)**3)   # Lappen nach hinten
-        for i in range(nu+1):
-            u=i/nu*2-1; x=u*w
-            y=yb - 0.18*L*abs(u)**2*(1-v)**2
-            z=-0.12*(x**2)/max(W,1) - 0.25*L*(v**2)*0.4 + 0.0*u
-            z+=0.006*L*math.sin(u*14+v*3)*(1-abs(u))  # Wellung zwischen Adern
-            verts.append((x*MM,y*MM,z*MM))
-    for j in range(nv):
-        for i in range(nu):
-            a=j*(nu+1)+i; faces.append((a,a+1,a+nu+2,a+nu+1))
-    o=mesh_obj(name,verts,faces,mat)
-    sol=o.modifiers.new('sol','SOLIDIFY'); sol.thickness=0.0008
+def catmull(pts,n=12):
+    P=[np.array(p) for p in pts]; out=[]
+    for i in range(len(P)):
+        p0,p1,p2,p3=P[i-1],P[i],P[(i+1)%len(P)],P[(i+2)%len(P)]
+        for t in np.linspace(0,1,n,endpoint=False):
+            out.append(0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t**3))
+    return out
+def leaf(name,L,W,mat,vein_mat=None,cup=0.10,arch=0.18):
+    # Pfeilförmiges Alocasia-Blatt, Stielansatz im Ursprung, Spitze in +y
+    ctrl=[(0,0.78*L),(0.22*W,0.55*L),(0.47*W,0.18*L),(0.50*W,-0.02*L),(0.42*W,-0.20*L),(0.25*W,-0.30*L),(0.10*W,-0.16*L),
+          (0,-0.06*L),(-0.10*W,-0.16*L),(-0.25*W,-0.30*L),(-0.42*W,-0.20*L),(-0.50*W,-0.02*L),(-0.47*W,0.18*L),(-0.22*W,0.55*L)]
+    ol=catmull(ctrl,10); nr=14; V=[(0,0,0)]; F=[]
+    m=len(ol)
+    for k in range(1,nr+1):
+        f=k/nr
+        for (x,y) in ol:
+            X,Y=x*f,y*f
+            Z=-cup*X*X/W*2 - arch*L*max(Y/L,0)**2 + 0.03*L*max(-Y/L,0)
+            V.append((X*MM,Y*MM,Z*MM))
+    for i in range(m): F.append((0,1+i,1+(i+1)%m))
+    for k in range(nr-1):
+        for i in range(m):
+            a0=1+k*m+i; a1=1+k*m+(i+1)%m
+            F.append((a0,a1,a1+m,a0+m))
+    o=mesh_obj(name,V,F,mat)
+    sol=o.modifiers.new('sol','SOLIDIFY'); sol.thickness=0.0006
     return o
 
 def petiole_with_leaf(base,direction,height,length_out,leaf_L,leaf_W,mats,droop=25):
@@ -189,8 +197,21 @@ def scene_common(cam_loc,cam_target,lens=50,floor='holz',mat=True):
     c.data.dof.use_dof=True; c.data.dof.focus_distance=(Vector(cam_target)-Vector(cam_loc)).length; c.data.dof.aperture_fstop=5.6
 
 def leafmat():
-    m=mat_noise('Blatt',(0.008,0.025,0.012),(0.03,0.07,0.035),5,0.45,0.05); b=m.node_tree.nodes['Principled BSDF']
-    b.inputs['Specular IOR Level'].default_value=0.25; b.inputs['Subsurface Weight'].default_value=0.0
+    m=bpy.data.materials.new('Blatt'); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; b=n['Principled BSDF']
+    tc=n.new('ShaderNodeTexCoord'); sx=n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Object'],sx.inputs[0])
+    at=n.new('ShaderNodeMath'); at.operation='ARCTAN2'; l.new(sx.outputs[0],at.inputs[0]); l.new(sx.outputs[1],at.inputs[1])
+    mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=9; l.new(at.outputs[0],mu.inputs[0])
+    co=n.new('ShaderNodeMath'); co.operation='COSINE'; l.new(mu.outputs[0],co.inputs[0])
+    gt=n.new('ShaderNodeMath'); gt.operation='GREATER_THAN'; gt.inputs[1].default_value=0.99; l.new(co.outputs[0],gt.inputs[0])
+    ab=n.new('ShaderNodeMath'); ab.operation='ABSOLUTE'; l.new(sx.outputs[0],ab.inputs[0])
+    lt=n.new('ShaderNodeMath'); lt.operation='LESS_THAN'; lt.inputs[1].default_value=0.0012; l.new(ab.outputs[0],lt.inputs[0])
+    mx=n.new('ShaderNodeMath'); mx.operation='MAXIMUM'; l.new(gt.outputs[0],mx.inputs[0]); l.new(lt.outputs[0],mx.inputs[1])
+    nz=n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=40
+    c1=n.new('ShaderNodeMix'); c1.data_type='RGBA'; c1.inputs[6].default_value=(0.010,0.035,0.016,1); c1.inputs[7].default_value=(0.03,0.07,0.035,1)
+    l.new(nz.outputs['Fac'],c1.inputs[0])
+    c2=n.new('ShaderNodeMix'); c2.data_type='RGBA'; c2.inputs[7].default_value=(0.22,0.32,0.20,1)
+    l.new(mx.outputs[0],c2.inputs[0]); l.new(c1.outputs[2],c2.inputs[6]); l.new(c2.outputs[2],b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value=0.4; b.inputs['Specular IOR Level'].default_value=0.3
     return m
 def materials():
     return dict(petg=mat_petg(), stein=mat_noise('Stein',(0.35,0.33,0.30),(0.62,0.6,0.56),120,0.6,0.2),
@@ -206,7 +227,8 @@ def plant(cx,cy,z_moss,n,leaf_L,leaf_W,h,mats,seed=1):
     random.seed(seed)
     for i in range(n):
         dirn=i*2*math.pi/n+random.uniform(-0.3,0.3)+0.6
-        petiole_with_leaf((cx,cy,z_moss-5),dirn,h*random.uniform(0.75,1.1),leaf_L*random.uniform(0.25,0.45),leaf_L*random.uniform(0.85,1.05),leaf_W,mats,droop=random.uniform(50,75))
+        hh=h*random.uniform(0.7,1.05)
+        petiole_with_leaf((cx,cy,z_moss-5),dirn,hh,hh*random.uniform(0.35,0.55),leaf_L*random.uniform(0.85,1.05),leaf_W,mats,droop=random.uniform(25,45))
 
 def render(path,res=(900,1100)):
     import time; t=time.time(); print('start render',flush=True)
