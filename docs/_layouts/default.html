@@ -8,7 +8,7 @@
 <img src="{{ '/assets/leaf.svg' | relative_url }}" alt="">
 <a class="brand" href="{{ '/' | relative_url }}">Blumenvase<small>Ein botanisches Journal · Alocasia in PETG &amp; Epoxid</small></a>
 <nav>
-{% assign items = "index.html|Start,set.html|Set & Ablauf,modelle.html|3D-Modelle,druck.html|Druck,epoxid.html|Epoxid,bilder.html|Bilder,anpassen.html|Anpassen" | split: "," %}
+{% assign items = "index.html|Start,set.html|Set & Ablauf,fotostory.html|Fotostory,modelle.html|3D-Modelle,druck.html|Druck,epoxid.html|Epoxid,bilder.html|Bilder,anpassen.html|Anpassen" | split: "," %}
 {% for it in items %}{% assign p = it | split: "|" %}<a href="{{ p[0] | relative_url }}" {% if page.url == '/' and p[0]=='index.html' %}class="on"{% elsif page.url contains p[0] %}class="on"{% endif %}>{{ p[1] }}</a>{% endfor %}
 </nav></div></header>
 <main><div class="wrap">

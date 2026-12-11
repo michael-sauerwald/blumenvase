@@ -28,6 +28,8 @@ Möglichst durchsichtige Pflanzgefäße aus **transluzentem PETG**, gedruckt im 
 <div class="card"><b>Teile</b><br>Topf Ø140, Ø180 oder Ø240 mit Holzsockel und Randring · Moosstab-Fuß · Blattstütze</div></div>
 </div>
 
+*Wie das in Benutzung aussieht, zeigt die [Fotostory](fotostory.html).*
+
 ## Schnellstart
 
 1. Filament trocknen, dann den [Testzylinder](https://github.com/michael-sauerwald/blumenvase/raw/main/models/toepfe/testzylinder_D60_H50.stl) mit den [Druckeinstellungen](druck.html) drucken.

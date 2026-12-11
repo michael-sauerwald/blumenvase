@@ -37,7 +37,7 @@ def mat_petg():
     b.inputs['IOR'].default_value=1.55
     # leichte Schichtlinien unter dem Epoxid
     tc=n.new('ShaderNodeTexCoord'); wv=n.new('ShaderNodeTexWave'); wv.wave_type='BANDS'; wv.bands_direction='Z'
-    wv.inputs['Scale'].default_value=1100; bump=n.new('ShaderNodeBump'); bump.inputs['Strength'].default_value=0.04
+    wv.inputs['Scale'].default_value=1100; bump=n.new('ShaderNodeBump'); bump.inputs['Strength'].default_value=0.006
     l=m.node_tree.links; l.new(tc.outputs['Object'],wv.inputs['Vector']); l.new(wv.outputs['Fac'],bump.inputs['Height']); l.new(bump.outputs['Normal'],b.inputs['Normal'])
     return m
 
@@ -85,7 +85,7 @@ def hollow_pot(D,H,f,lip=0,wall=1.1,bottom=1.2):
         R=D/2-wall; inner+=Manifold.revolve(CrossSection([[(0,H-6-lip),(R,H-6-lip),(R+lip,H-6),(R+lip,H+1),(0,H+1)]]),256)
     return outer-inner
 
-def fill(D,wall,z0,stones_top,water_top,moss_top,mats,x=0,y=0,stones=True):
+def fill(D,wall,z0,stones_top,water_top,moss_top,mats,x=0,y=0,stones=True,moss=True):
     r=D/2-wall-0.4
     objs=[]
     if stones:
@@ -93,8 +93,8 @@ def fill(D,wall,z0,stones_top,water_top,moss_top,mats,x=0,y=0,stones=True):
         bm=bmesh.new()
         n=int((r*r*(stones_top-z0))/260)
         for i in range(n):
-            s=random.uniform(5,9)
-            ang=random.uniform(0,2*math.pi); rad=math.sqrt(random.random())*(r-s*0.6)
+            s=random.uniform(5,9)*min(1.0,D/150)
+            ang=random.uniform(0,2*math.pi); rad=math.sqrt(random.random())*(r-s*1.4)
             z=random.uniform(z0+s*0.6,stones_top-s*0.4)
             g=bmesh.ops.create_icosphere(bm,subdivisions=2,radius=s*MM)
             mtx=Matrix.Translation(((x+rad*math.cos(ang))*MM,(y+rad*math.sin(ang))*MM,z*MM))@Matrix.Diagonal((random.uniform(.8,1.3),random.uniform(.8,1.2),random.uniform(.6,.9),1))@Matrix.Rotation(random.uniform(0,6),4,'Z')
@@ -105,6 +105,7 @@ def fill(D,wall,z0,stones_top,water_top,moss_top,mats,x=0,y=0,stones=True):
     if water_top:
         w=Manifold.cylinder(water_top-z0,r+0.3,r+0.3,128).translate((x,y,z0))
         objs.append(manifold_obj('wasser',w,mats['wasser']))
+    if not moss: return objs
     # Moos: eigenes Gitter (Seite + gewölbte Oberseite), Verschiebung per Rauschen
     na,nz,nr=160,40,30; V=[];F=[]
     h=moss_top-stones_top
@@ -129,7 +130,9 @@ def fill(D,wall,z0,stones_top,water_top,moss_top,mats,x=0,y=0,stones=True):
         f=rng.normal(size=3)*rng.uniform(0.1,1.4); ph=rng.uniform(0,6.3)
         d+=np.sin(V@f+ph)*rng.uniform(0.3,1.2)
     d+=rng.normal(size=len(V))*0.9
-    V=V+nrm*d[:,None]*0.7
+    amp=min(0.7,r/70)
+    d[side]=-np.abs(d[side])
+    V=V+nrm*d[:,None]*amp
     V[:,0]+=x; V[:,1]+=y
     o=mesh_obj('moos',V*MM,F,None)
     o.data.materials.append(mats['moos']); objs.append(o)
@@ -219,7 +222,7 @@ def materials():
         moos=mat_noise('Moos',(0.12,0.17,0.04),(0.42,0.36,0.14),1800,0.95,1.5),
         blatt=leafmat(),
         stiel=mat_simple('Stiel',(0.18,0.30,0.08),0.4,sss=0.1),
-        knolle=mat_noise('Knolle',(0.07,0.04,0.02),(0.20,0.12,0.06),90,0.8,0.8),
+        knolle=mat_noise('Knolle',(0.03,0.018,0.01),(0.11,0.065,0.03),70,0.85,1.2),
         holz=mat_noise('PLAwood',(0.38,0.24,0.12),(0.55,0.38,0.2),25,0.3,0.1),
         etikett=mat_simple('Etikett',(0.95,0.97,1.0),0.05,trans=0.9,ior=1.55))
 
