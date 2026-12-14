@@ -52,6 +52,53 @@ def pot_grip(D,H,f,lip=0,band=6,grip_h=None,amp=0.5,pitch=2.0,fade=2.5):
     if m.volume()<0 or m.status()!=manifold3d.Error.NoError: raise RuntimeError(m.status())
     return m
 
+def pot_shaped(D,H,f,lip=0,band=6,seg=480,rmod=None,zextra=()):
+    """Vasen-Topf aus Profil mit frei modulierbarem Radius rmod(r,z,theta)->r."""
+    R=D/2; prof=[]
+    for k in range(11):
+        a=-math.pi/2+k*(math.pi/2)/10; prof.append((R-f+f*math.cos(a), f+f*math.sin(a)))
+    zs=sorted(set([z for z in zextra if f<z<H-band-lip-1]))
+    prof+=[(R,z) for z in zs]
+    if lip: prof+=[(R,H-band-lip),(R+lip,H-band),(R+lip,H)]
+    else: prof+=[(R,H)]
+    th=np.arange(seg)*2*math.pi/seg
+    V=[(0.0,0.0,0.0)]; rings=[]
+    for (r,z) in prof:
+        rr=np.array([rmod(r,z,t) if rmod else r for t in th])
+        rings.append(len(V)); V+=list(zip(rr*np.cos(th),rr*np.sin(th),np.full(seg,z)))
+    top=len(V); V.append((0.0,0.0,H)); F=[]
+    for j in range(seg): F.append((0,rings[0]+(j+1)%seg,rings[0]+j))
+    for a,b in zip(rings,rings[1:]):
+        for j in range(seg):
+            j1=(j+1)%seg; F+=[(a+j,a+j1,b+j1),(a+j,b+j1,b+j)]
+    for j in range(seg): F.append((top,rings[-1]+j,rings[-1]+(j+1)%seg))
+    m=Manifold(manifold3d.Mesh(vert_properties=np.array(V,dtype=np.float32),tri_verts=np.array(F,dtype=np.uint32)))
+    if m.status()!=manifold3d.Error.NoError: raise RuntimeError(m.status())
+    return m
+def topf_sicken(D,H,f,lip=3,n=3,depth=3.0,width=10.0):
+    R=D/2; zc=[H*(i+1)/(n+1) for i in range(n)]
+    def mod(r,z,t):
+        d=sum(depth*0.5*(1+math.cos(math.pi*(z-c)/(width/2))) for c in zc if abs(z-c)<width/2)
+        return r-d if r>=R-0.01 else r
+    zx=[c+k*width/16 for c in zc for k in range(-8,9)]
+    return pot_shaped(D,H,f,lip,seg=360,rmod=mod,zextra=zx)
+def topf_vieleck(D,H,f,lip=3,n=12):
+    sec=2*math.pi/n
+    def mod(r,z,t):
+        a=(t%sec)-sec/2; return r*math.cos(sec/2)/math.cos(a)
+    return pot_shaped(D,H,f,lip,seg=n*40,rmod=mod)
+def topf_kanneluren(D,H,f,lip=3,n=24,depth=4.0,fade=8.0):
+    R=D/2; z0=f+2; z1=H-6-lip-4
+    def w(z):
+        if z<=z0 or z>=z1: return 0.0
+        if z<z0+fade: return 0.5-0.5*math.cos(math.pi*(z-z0)/fade)
+        if z>z1-fade: return 0.5-0.5*math.cos(math.pi*(z1-z)/fade)
+        return 1.0
+    def mod(r,z,t):
+        return r-depth*w(z)*(0.5-0.5*math.cos(n*t)) if r>=R-0.01 else r
+    zx=[z0+k for k in range(0,int(fade)+1)]+[z1-k for k in range(0,int(fade)+1)]
+    return pot_shaped(D,H,f,lip,seg=n*24,rmod=mod,zextra=zx)
+
 def lid(D, holes, wall=1.0, clr=0.5, top=2.0, skirt=10, sk=1.6, hole_d=5.0):
     ri=D/2+clr; ro=ri+sk
     m=cyl(top+skirt,ro)-cyl(skirt,ri)   # printed upside down: skirt points up when flipped
@@ -154,5 +201,8 @@ save(randring(),'15_randring_D240')
 # Töpfe Ø140 / Ø180 (Ordner models/toepfe), Ausgabe: zweites Argument
 if len(sys.argv)>2:
     OUT=sys.argv[2]
+    save(topf_sicken(180,220,6),'topf_D180_H220_sicken')
+    save(topf_vieleck(180,220,6),'topf_D180_H220_12eck')
+    save(topf_kanneluren(180,220,6),'topf_D180_H220_kanneluren')
     save(pot(140,130,5),'topf_D140_H130')
     save(pot(180,220,6,lip=3),'topf_D180_H220')
