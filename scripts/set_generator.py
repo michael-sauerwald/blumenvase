@@ -15,6 +15,43 @@ def pot(D,H,f,lip=0,band=6):
     p+=[(0,H)]
     return Manifold.revolve(CrossSection([p]),SEG)
 def cyl(h,r,r2=None): return Manifold.cylinder(h,r,r if r2 is None else r2,SEG)
+def pot_grip(D,H,f,lip=0,band=6,grip_h=None,amp=0.5,pitch=2.0,fade=2.5):
+    """Vasen-Topf mit geriffelter Griffzone (Milchglas-Optik) unten.
+    Rippen gehen nach innen, der Außendurchmesser bleibt gleich."""
+    R=D/2; grip_h=grip_h or min(30.0,0.2*H)
+    prof=[(0.0,0.0)]
+    for k in range(11):
+        a=-math.pi/2+k*(math.pi/2)/10; prof.append((R-f+f*math.cos(a), f+f*math.sin(a)))
+    z0=f; z1=f+grip_h
+    zs=np.linspace(z0,z1+fade,int((grip_h+fade)/0.5)+1)[1:]
+    prof+=[(R,z) for z in zs]
+    if lip: prof+=[(R,H-band-lip),(R+lip,H-band),(R+lip,H)]
+    else: prof+=[(R,H)]
+    prof+=[(0.0,H)]
+    N=int(round(math.pi*D/pitch)); seg=N*4
+    th=np.arange(seg)*2*math.pi/seg; mod=0.5+0.5*np.cos(N*th)
+    def w(z):
+        if z<=z0 or z>=z1+fade: return 0.0
+        if z<=z1: return 1.0
+        return 0.5+0.5*math.cos(math.pi*(z-z1)/fade)
+    V=[(0.0,0.0,0.0)]; rings=[]
+    for (r,z) in prof[1:-1]:
+        rr=r-amp*w(z)*mod
+        idx=len(V); V+=list(zip(rr*np.cos(th),rr*np.sin(th),np.full(seg,z))); rings.append(idx)
+    top=len(V); V.append((0.0,0.0,H))
+    F=[]
+    r0=rings[0]
+    for j in range(seg): F.append((0,r0+(j+1)%seg,r0+j))
+    for a,b in zip(rings,rings[1:]):
+        for j in range(seg):
+            j1=(j+1)%seg; F+= [(a+j,a+j1,b+j1),(a+j,b+j1,b+j)]
+    rl=rings[-1]
+    for j in range(seg): F.append((top,rl+j,rl+(j+1)%seg))
+    me=manifold3d.Mesh(vert_properties=np.array(V,dtype=np.float32),tri_verts=np.array(F,dtype=np.uint32))
+    m=Manifold(me)
+    if m.volume()<0 or m.status()!=manifold3d.Error.NoError: raise RuntimeError(m.status())
+    return m
+
 def lid(D, holes, wall=1.0, clr=0.5, top=2.0, skirt=10, sk=1.6, hole_d=5.0):
     ri=D/2+clr; ro=ri+sk
     m=cyl(top+skirt,ro)-cyl(skirt,ri)   # printed upside down: skirt points up when flipped
@@ -98,18 +135,24 @@ def sockel(D_pot=240, h=40, wall=5.0, floor=3.0, clr=0.4, grip_w=70, grip_h=16, 
 def randring(D_pot=240, h=10, wall=4.0, clr=0.4):
     ri=D_pot/2+clr; return cyl(h,ri+wall)-cyl(h+2,ri).translate((0,0,-1))
 
-save(pot(150,100,4),'01_knollenbox_D150_H100_vase')
+save(pot_grip(150,100,4),'01_knollenbox_D150_H100_vase')
 save(lid(150,8),'02_deckel_knollenbox')
-save(pot(75,90,3),'03_einzelbecher_D75_H90_vase')
+save(pot_grip(75,90,3),'03_einzelbecher_D75_H90_vase')
 save(lid(75,4),'04_deckel_einzelbecher')
 save(plug(),'05_stopfen_lueftung')
-save(pot(110,120,4),'06_zwischentopf_D110_H120_vase')
+save(pot_grip(110,120,4),'06_zwischentopf_D110_H120_vase')
 save(stabfuss(140,40),'07_moosstabfuss_D140_stab40')
 save(etikett(),'08_steckeetikett')
 save(blattstuetze(),'09_blattstuetze_ast_PLAwood')
 save(knollengitter(),'10_knollengitter_D148')
 save(gitterfuss(),'11_gitterfuss_25mm_6x')
 save(giessrohr(),'12_giessrohr_D17_H95')
-save(pot(240,240,7,lip=3),'13_topf_D240_H240_vase')
+save(pot_grip(240,240,7,lip=3),'13_topf_D240_H240_vase')
 save(sockel(),'14_sockel_D240_PLAwood')
 save(randring(),'15_randring_D240')
+
+# Töpfe Ø140 / Ø180 (Ordner models/toepfe), Ausgabe: zweites Argument
+if len(sys.argv)>2:
+    OUT=sys.argv[2]
+    save(pot_grip(140,130,5),'topf_D140_H130')
+    save(pot_grip(180,220,6,lip=3),'topf_D180_H220')
