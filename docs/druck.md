@@ -31,6 +31,6 @@ title: Druckeinstellungen
 
 Da der Boden nicht klar sein muss, darfst du ihn auch mit einem stabileren Muster drucken: In Bambu Studio „Bottom surface pattern“ auf *Monotonic* stellen. Das ist steifer und wird leicht milchig.
 
-**Milchglas-Griffzone:** Alle Gefäße haben jetzt unten einen geriffelten Streifen (feine senkrechte Rippen im Abstand von 2 mm, 0,5 mm tief, nach innen, damit das Außenmaß gleich bleibt). Er ist 15–30 mm hoch, je nach Topf. Die Rippen streuen das Licht, deshalb wirkt der Streifen wie Milchglas. Außerdem rutscht die Hand nicht ab, und die Rippen versteifen den Fuß wie Wellblech. Der Vasenmodus druckt sie ohne Zusatzeinstellung mit.
+**Versteifungszone unten:** Alle Gefäße haben unten einen 15–30 mm hohen Streifen mit feinen senkrechten Rippen (2 mm Abstand, 0,5 mm tief). Die Rippen gehen nach innen, deshalb bleibt das Außenmaß gleich und der Sockel passt weiter. Sie wirken wie Wellblech: Die einzelne Wand wird dort deutlich biegesteifer, genau an der Stelle, die beim Hochheben am stärksten belastet wird. Der Vasenmodus druckt die Rippen ohne Zusatzeinstellung mit. Danach wird alles mit Epoxid beschichtet, unten am besten mit einer Extraschicht. Dabei werden die Rippen teilweise gefüllt, und der Fuß wird noch dicker und steifer.
 
-![Griffzone](img/griffzone.png)
+![Versteifungszone](img/griffzone.png)
