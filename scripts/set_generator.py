@@ -193,27 +193,30 @@ def randring(D_pot=240, h=10, wall=4.0, clr=0.4):
 
 save(pot(150,100,4),'01_knollenbox_D150_H100_vase')
 save(lid(150,8),'02_deckel_knollenbox')
-save(pot(75,90,3),'03_einzelbecher_D75_H90_vase')
+save(topf_sicken(75,90,3,lip=0,n=1,depth=1.5,width=6),'03_einzelbecher_D75_H90_vase')
 save(lid(75,4),'04_deckel_einzelbecher')
 save(plug(),'05_stopfen_lueftung')
-save(pot(110,120,4),'06_zwischentopf_D110_H120_vase')
+save(topf_sicken(110,120,4,lip=0,n=2,depth=2.0,width=8),'06_zwischentopf_D110_H120_vase')
 save(stabfuss(140,40),'07_moosstabfuss_D140_stab40')
 save(etikett(),'08_steckeetikett')
 save(blattstuetze(),'09_blattstuetze_ast_PLAwood')
 save(knollengitter(),'10_knollengitter_D148')
 save(gitterfuss(),'11_gitterfuss_25mm_6x')
 save(giessrohr(),'12_giessrohr_D17_H95')
-save(pot(240,240,7,lip=3),'13_topf_D240_H240_vase')
+save(topf_sicken(240,240,7,lip=3,n=3,depth=3.5,width=12),'13_topf_D240_H240_vase')
 save(sockel(),'14_sockel_D240_PLAwood')
 save(randring(),'15_randring_D240')
 
 # Töpfe Ø140 / Ø180 (Ordner models/toepfe), Ausgabe: zweites Argument
 if len(sys.argv)>2:
     OUT=sys.argv[2]
-    save(innenring(180),'innenring_D180_3x')
-    save(innenring(240,t=3.0,h=10),'innenring_D240_3x')
-    save(topf_sicken(180,220,6),'topf_D180_H220_sicken')
+    save(topf_sicken(140,130,5,lip=0,n=2,depth=2.5,width=8),'topf_D140_H130')
+    save(topf_sicken(180,220,6),'topf_D180_H220')
+
+# Alternativen (Ordner models/varianten), Ausgabe: drittes Argument
+if len(sys.argv)>3:
+    OUT=sys.argv[3]
     save(topf_vieleck(180,220,6),'topf_D180_H220_12eck')
     save(topf_kanneluren(180,220,6),'topf_D180_H220_kanneluren')
-    save(pot(140,130,5),'topf_D140_H130')
-    save(pot(180,220,6,lip=3),'topf_D180_H220')
+    save(innenring(180),'innenring_D180_3x')
+    save(innenring(240,t=3.0,h=10),'innenring_D240_3x')
