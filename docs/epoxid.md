@@ -32,7 +32,7 @@ Verwendetes Harz: **SANAAA Epoxidharz transparent, 1:1, 500 g** (Beschichtungsha
 - Den Topf kopfüber auf zwei Leisten abtropfen lassen und die Tropfnase am Rand nach 20–30 Minuten abstreifen.
 
 ### Außen: dünn streichen und drehen
-- **Versteifungszone unten:** Den geriffelten Streifen wie alles andere beschichten, am besten mit einer zusätzlichen dritten Schicht. Das Harz verfüllt die Rippen teilweise, und so entsteht unten ein besonders steifer, dickerer Fuß.
+- **Unten verstärken:** Die untersten 2–3 cm bekommen eine dritte Schicht, das versteift den Übergang von der Wand zum massiven Boden.
 - Den Topf kopfüber auf einen Halter stellen und das Harz **hauchdünn** mit dem Schaumpinsel auftragen, von oben (Boden) nach unten (Rand).
 - Eine dünne Schicht ist besser als eine dicke, denn eine dicke Schicht läuft und bildet Tränen.
 - In der ersten Stunde etwa alle 10 Minuten den Pinsel ohne neues Harz glättend über die Fläche ziehen oder den Topf ständig drehen. Tropfen am Rand abstreifen.

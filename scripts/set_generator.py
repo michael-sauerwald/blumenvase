@@ -135,24 +135,24 @@ def sockel(D_pot=240, h=40, wall=5.0, floor=3.0, clr=0.4, grip_w=70, grip_h=16, 
 def randring(D_pot=240, h=10, wall=4.0, clr=0.4):
     ri=D_pot/2+clr; return cyl(h,ri+wall)-cyl(h+2,ri).translate((0,0,-1))
 
-save(pot_grip(150,100,4),'01_knollenbox_D150_H100_vase')
+save(pot(150,100,4),'01_knollenbox_D150_H100_vase')
 save(lid(150,8),'02_deckel_knollenbox')
-save(pot_grip(75,90,3),'03_einzelbecher_D75_H90_vase')
+save(pot(75,90,3),'03_einzelbecher_D75_H90_vase')
 save(lid(75,4),'04_deckel_einzelbecher')
 save(plug(),'05_stopfen_lueftung')
-save(pot_grip(110,120,4),'06_zwischentopf_D110_H120_vase')
+save(pot(110,120,4),'06_zwischentopf_D110_H120_vase')
 save(stabfuss(140,40),'07_moosstabfuss_D140_stab40')
 save(etikett(),'08_steckeetikett')
 save(blattstuetze(),'09_blattstuetze_ast_PLAwood')
 save(knollengitter(),'10_knollengitter_D148')
 save(gitterfuss(),'11_gitterfuss_25mm_6x')
 save(giessrohr(),'12_giessrohr_D17_H95')
-save(pot_grip(240,240,7,lip=3),'13_topf_D240_H240_vase')
+save(pot(240,240,7,lip=3),'13_topf_D240_H240_vase')
 save(sockel(),'14_sockel_D240_PLAwood')
 save(randring(),'15_randring_D240')
 
 # Töpfe Ø140 / Ø180 (Ordner models/toepfe), Ausgabe: zweites Argument
 if len(sys.argv)>2:
     OUT=sys.argv[2]
-    save(pot_grip(140,130,5),'topf_D140_H130')
-    save(pot_grip(180,220,6,lip=3),'topf_D180_H220')
+    save(pot(140,130,5),'topf_D140_H130')
+    save(pot(180,220,6,lip=3),'topf_D180_H220')
