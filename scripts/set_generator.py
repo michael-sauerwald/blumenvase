@@ -99,6 +99,15 @@ def topf_kanneluren(D,H,f,lip=3,n=24,depth=4.0,fade=8.0):
     zx=[z0+k for k in range(0,int(fade)+1)]+[z1-k for k in range(0,int(fade)+1)]
     return pot_shaped(D,H,f,lip,seg=n*24,rmod=mod,zextra=zx)
 
+def innenring(D_pot, wall=1.1, h=8.0, t=2.5, clr=0.3, chamfer=1.5):
+    """Separater Versteifungsring, wird innen eingeklebt. Außen bleibt der Topf glatt."""
+    ro=D_pot/2-wall-clr; ri=ro-t
+    m=cyl(h,ro)-cyl(h+2,ri).translate((0,0,-1))
+    # Fasen innen oben/unten: kein Wasser-/Schmutzfang, sanfter Übergang
+    m-=Manifold.cylinder(chamfer+0.01,ri+chamfer,ri,SEG).translate((0,0,-0.005))
+    m-=Manifold.cylinder(chamfer+0.01,ri,ri+chamfer,SEG).translate((0,0,h-chamfer))
+    return m
+
 def lid(D, holes, wall=1.0, clr=0.5, top=2.0, skirt=10, sk=1.6, hole_d=5.0):
     ri=D/2+clr; ro=ri+sk
     m=cyl(top+skirt,ro)-cyl(skirt,ri)   # printed upside down: skirt points up when flipped
@@ -201,6 +210,8 @@ save(randring(),'15_randring_D240')
 # Töpfe Ø140 / Ø180 (Ordner models/toepfe), Ausgabe: zweites Argument
 if len(sys.argv)>2:
     OUT=sys.argv[2]
+    save(innenring(180),'innenring_D180_3x')
+    save(innenring(240,t=3.0,h=10),'innenring_D240_3x')
     save(topf_sicken(180,220,6),'topf_D180_H220_sicken')
     save(topf_vieleck(180,220,6),'topf_D180_H220_12eck')
     save(topf_kanneluren(180,220,6),'topf_D180_H220_kanneluren')
