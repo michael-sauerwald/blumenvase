@@ -16,7 +16,7 @@ from manifold3d import Manifold, CrossSection
 OUT = sys.argv[1]
 LW = float(sys.argv[2]) if len(sys.argv) > 2 else 0.9
 LAYER = 0.3
-SEG = 240
+SEG = 180
 D, H, FILLET = 60.0, 60.0, 5.0
 LIP, BAND = 3.0, 6.0               # Randwulst wie pot_rim
 SICKEN_N, SICKEN_T, SICKEN_W = 3, 3.0, 10.0
@@ -37,7 +37,8 @@ def outer_profile():
     for k in range(11):
         a = -math.pi / 2 + k * (math.pi / 2) / 10
         p.append((R - FILLET + FILLET * math.cos(a), FILLET + FILLET * math.sin(a)))
-    for z in np.arange(FILLET + 0.25, H - BAND - LIP, 0.25):
+    zs = sorted(c + k * SICKEN_W / 24 for c in zc for k in range(-12, 13))
+    for z in zs:
         d = sum(SICKEN_T * 0.5 * (1 + math.cos(math.pi * (z - c) / (SICKEN_W / 2)))
                 for c in zc if abs(z - c) < SICKEN_W / 2)
         p.append((R - d, float(z)))
@@ -70,7 +71,7 @@ def body_walls(n):
     ext = prof[:-1] + [(prof[-2][0], H + 20), (0.0, H + 20)]
     cav = full_section(ext).offset(-t)
     cav = cav ^ CrossSection.square((1000, 1000)).translate((-500, FLOOR))
-    wall = outer - cav
+    wall = (outer - cav).simplify(0.02)
     return Manifold.revolve(half(wall), SEG)
 
 
