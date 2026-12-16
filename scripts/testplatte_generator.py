@@ -1,7 +1,8 @@
 """Testplatte Wandstärken: Vasenmodus vs. 2 Wände vs. 3 Wände.
 
-Drei Probebecher Ø60 x H60 mit Bodenradius, 3 Sicken (3 mm tief) und
-Randwulst wie bei den Töpfen. Beschriftung (V / 2 / 3) ist spiegelverkehrt
+Drei Probebecher in Größe des Einzelbechers aus dem Set (Ø75 x H90, ohne
+Randwulst, damit der Deckel 04 passt), mit 3 Sicken (3 mm tief), also
+später als Einzelbecher nutzbar. Beschriftung (V / 2 / 3) ist spiegelverkehrt
 in die Unterseite graviert, liest sich also von unten und durch den Boden.
 
 - Vase-Probe: massiver Körper, wird im Vasenmodus gedruckt (eigener Druckjob).
@@ -17,10 +18,10 @@ OUT = sys.argv[1]
 LW = float(sys.argv[2]) if len(sys.argv) > 2 else 0.9
 LAYER = 0.3
 SEG = 180
-D, H, FILLET = 60.0, 60.0, 5.0
-LIP, BAND = 3.0, 6.0               # Randwulst wie pot_rim
+D, H, FILLET = 75.0, 90.0, 3.0    # wie 03_einzelbecher
+LIP, BAND = 0.0, 6.0               # kein Randwulst: Deckel 04 passt
 SICKEN_N, SICKEN_T, SICKEN_W = 3, 3.0, 10.0
-FLOOR = 8 * LAYER                  # 2,4 mm Boden (8 Schichten)
+FLOOR = 15 * LAYER                 # 4,5 mm massiver Fuß (15 Schichten, wie Set)
 ENGRAVE = 2 * LAYER                # Gravur 0,6 mm tief
 
 
@@ -42,7 +43,11 @@ def outer_profile():
         d = sum(SICKEN_T * 0.5 * (1 + math.cos(math.pi * (z - c) / (SICKEN_W / 2)))
                 for c in zc if abs(z - c) < SICKEN_W / 2)
         p.append((R - d, float(z)))
-    p += [(R, H - BAND - LIP), (R + LIP, H - BAND), (R + LIP, H), (0.0, H)]
+    if LIP:
+        p += [(R, H - BAND - LIP), (R + LIP, H - BAND), (R + LIP, H)]
+    else:
+        p += [(R, H)]
+    p += [(0.0, H)]
     return p
 
 
@@ -113,9 +118,9 @@ if __name__ == "__main__":
     w3 = body_walls(3) - label("3")
     print(f"Linienbreite {LW} mm -> 2 Wände {wall_thickness(2):.2f} mm, "
           f"3 Wände {wall_thickness(3):.2f} mm")
-    save(vase, "probe_vasenmodus_D60_H60")
-    save(w2, "probe_2waende_D60_H60")
-    save(w3, "probe_3waende_D60_H60")
+    save(vase, "probe_vasenmodus_D75_H90")
+    save(w2, "probe_2waende_D75_H90")
+    save(w3, "probe_3waende_D75_H90")
     dx = D + 2 * LIP + 12
     save(w2.translate((-dx / 2, 0, 0)) + w3.translate((dx / 2, 0, 0)),
          "testplatte_2W_3W")

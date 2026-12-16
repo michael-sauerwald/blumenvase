@@ -11,7 +11,7 @@ Klicke links auf ein Teil. Mit der Maus drehst du es, mit dem Mausrad zoomst du.
 <ul id="list">
 <li data-f="models/toepfe/testzylinder_D60_H50.stl" data-wood="0">Testzylinder Ø60</li>
 <li data-f="models/testplatte/testplatte_2W_3W.stl" data-wood="0">Testplatte 2 + 3 Wände</li>
-<li data-f="models/testplatte/probe_vasenmodus_D60_H60.stl" data-wood="0">Probe Vasenmodus</li>
+<li data-f="models/testplatte/probe_vasenmodus_D75_H90.stl" data-wood="0">Probe Vasenmodus</li>
 <li data-f="models/toepfe/topf_D140_H130.stl" data-wood="0">Topf Ø140 × 130</li>
 <li data-f="models/toepfe/topf_D180_H220.stl" data-wood="0">Topf Ø180 × 220</li>
 <li data-f="models/set/01_knollenbox_D150_H100_vase.stl" data-wood="0">Knollenbox Ø150</li>
