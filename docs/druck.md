@@ -5,17 +5,18 @@ title: Druckeinstellungen
 
 ## Druckeinstellungen (Bambu Studio, 0,6-mm-Düse)
 
-| Einstellung | Kleine Teile / Ø140 | Großer Topf Ø180 |
+Alle Einstellungen für jedes einzelne Modell, sortiert nach den Reitern in Bambu Studio, stehen auf der Seite **[Slicer-Einstellungen](einstellungen.html)**. Hier die Kurzfassung für die Gefäße im Vasenmodus:
+
+| Einstellung | Kleine Gefäße / Ø140 | Ab Ø180 |
 |---|---|---|
-| Spiral vase | an | an |
+| Spiralvase | an | an |
 | Schichthöhe | 0,3 mm | 0,3 mm |
-| Linienbreite | 0,9 mm | 1,1 mm (Fallback 1,0) |
-| Düse / Bett | 255 °C / 70 °C | 255–260 °C / 70 °C |
-| Flow-Ratio | ~1,03 | ~1,03 |
-| Geschwindigkeit Außenwand | 25–30 mm/s | 20 mm/s |
-| Max. Volumenstrom | ~9 mm³/s | 8 mm³/s |
-| Lüfter | 10–30 % | 10–20 % |
-| Boden (massiver Fuß) | 15 Schichten = 4,5 mm, Muster Monotonic | 20 Schichten = 6 mm, Muster Monotonic (auch Ø240) |
+| Linienbreite Außenwand | 1,1 mm | 1,1 mm |
+| Linienbreite erste Schicht / innere massive Füllung | 0,9 mm | 0,9 mm |
+| Düse / Bett | 255 °C / 70 °C | 255 °C / 70 °C |
+| Geschwindigkeit Außenwand | 20 mm/s | 20 mm/s |
+| Lüfter min. / max. | 30 % / 50 % | 30 % / 50 % |
+| Boden (massiver Fuß) | 15 Schichten = 4,5 mm | 20 Schichten = 6 mm |
 
 - Das Filament vorher trocknen (65 °C, 4–6 h), sonst wird es milchig.
 - Zuerst den **Testzylinder** drucken. Wird er milchig, Temperatur oder Flow leicht erhöhen. Wird die Wand wellig, den Lüfter etwas hochdrehen.
@@ -25,7 +26,7 @@ title: Druckeinstellungen
 
 Der Boden muss nicht klar sein, deshalb wird er bewusst dick gedruckt. Bambu Studio druckt die Bodenschichten auch im Vasenmodus immer vollflächig. Mit **15 Bodenschichten (4,5 mm)** bei den kleinen Gefäßen und **20 Bodenschichten (6 mm)** ab Ø180 bekommt jeder Topf einen massiven Fuß. Erst darüber geht es einwandig und klar weiter.
 
-Einstellung in Bambu Studio: Strength → Bottom shell layers = 15 bzw. 20, Bottom surface pattern = Monotonic. Das ist steifer als konzentrisch und wird leicht milchig, was am Boden nicht stört.
+Einstellung in Bambu Studio: Strength → Bottom shell layers = 15 bzw. 20, Bottom surface pattern = Monotonic (optional Archimedische Akkorde oder Konzentrisch). Monoton ist am steifsten und wird leicht milchig, was am Boden nicht stört.
 
 Zusätzlich stabilisieren:
 - die **gerundete Bodenkante** (Radius 3–7 mm) statt einer scharfen Ecke,
@@ -50,6 +51,7 @@ Die Töpfe haben nach innen eingeformte, umlaufende Rillen, sogenannte Sicken. S
 *Links Sicken (gewählt), Mitte 12-Eck, rechts Kanneluren.* Die beiden anderen Formen und separate Innenringe zum Einkleben liegen als Alternativen im Ordner `models/varianten`.
 
 ## Testplatte: Vasenmodus, 2 oder 3 Wände?
+{: #testplatte}
 
 Um Stabilität und Durchsicht direkt zu vergleichen, gibt es drei gleiche Probebecher in Größe des Einzelbechers (Ø75 × 90 mm, 3 Sicken à 3 mm, massiver Fuß 4,5 mm, ohne Randwulst). Sie lassen sich danach als Einzelbecher weiterverwenden, der Deckel `04_deckel_einzelbecher` passt auf alle drei. Die Kennung **V**, **2** oder **3** ist spiegelverkehrt in die Unterseite graviert und liest sich von unten richtig.
 
