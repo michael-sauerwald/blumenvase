@@ -33,6 +33,8 @@ Jedes Modell gehört zu einem von vier Profilen. In der Tabelle stehen das Profi
 | 13 Topf Ø240 × 240 | [A Vasenmodus](#a-vasenmodus) | Untere Schalenschichten **20** (10 reichen, weil der Sockel trägt) |
 | 14 Sockel Ø240 | [D PLA Wood](#d-pla-wood) | Genau mittig platzieren, **kein** Rand (Ø251 mm, knapp am Bauraum) |
 | 15 Randring Ø240 | [B Normale Teile](#b-normale-teile) | PETG; kein Rand, er ist fast so breit wie das Bett |
+| 16–18 Totholz-Moosstab | [D PLA Wood](#d-pla-wood) | Stehend, ohne Stützen; Wandlinien 4, Rand 5 mm (schmal und hoch) |
+| 19 Moosstab-Fuß klein | [B Normale Teile](#b-normale-teile) | – |
 | Innenringe Ø180 / Ø240 (Variante) | [B Normale Teile](#b-normale-teile) | Alle drei Ringe auf eine Platte |
 
 > **Wichtig:** Der Vasenmodus gilt in Bambu Studio immer für die ganze Platte. Gefäße aus Profil A deshalb **allein** drucken und nie zusammen mit Deckeln oder Kleinteilen auf eine Platte legen.
@@ -102,25 +104,25 @@ Die langsame Beschleunigung und der Rand verhindern, dass das schmale Rohr wacke
 ## D PLA Wood
 {: #d-pla-wood}
 
-Für die Blattstütze und den Sockel. **Diese Werte sind meine Vorschläge und noch nicht gedruckt.** Sie folgen den üblichen Werten für holzgefülltes PLA mit 0,6-mm-Düse. Die gröbere Düse ist hier sogar von Vorteil, weil die Holzfasern sie nicht so leicht verstopfen.
+Für die Blattstütze, den Sockel und den Totholz-Moosstab. **Diese Werte sind meine Vorschläge und noch nicht gedruckt.** Sie folgen den üblichen Werten für holzgefülltes PLA mit 0,6-mm-Düse. Die gröbere Düse ist hier sogar von Vorteil, weil die Holzfasern sie nicht so leicht verstopfen.
 
 | Reiter | Einstellung | Wert |
 |---|---|---|
 | Qualität | Schichthöhe | 0,3 mm |
 | Qualität | Linienbreite (alle) | 0,65 mm |
-| Stärke | Wandlinien | 3 (Blattstütze 4) |
+| Stärke | Wandlinien | 3 (Blattstütze und Moosstab 4) |
 | Stärke | Obere / untere Schalenschichten | 4 / 4 |
 | Stärke | Füllungsdichte / Muster | 15 % Gyroid (Blattstütze 25 %) |
 | Geschwindigkeit | Außenwand | 40 mm/s |
 | Geschwindigkeit | Innenwand | 60 mm/s |
 | Stützen | Stützen aktivieren | aus |
-| Sonstige | Rand | Blattstütze: automatisch; Sockel: **kein** Rand |
+| Sonstige | Rand | Blattstütze: automatisch; Moosstab: 5 mm; Sockel: **kein** Rand |
 | Filament | Düse | 215 °C (erste Schicht 220 °C) |
 | Filament | Heizbett | 60 °C |
 | Filament | Max. Volumenstrom | 12 mm³/s |
 | Kühlung | Bauteillüfter | 100 % (erste 3 Schichten aus) |
 
-Nach dem Druck beide Teile mit Epoxid versiegeln, weil PLA Wood sonst Wasser zieht. Gibt es Fäden oder Kleckse, die Düse in 5-°C-Schritten kühler stellen.
+Nach dem Druck alle PLA-Wood-Teile mit Epoxid versiegeln, weil PLA Wood sonst Wasser zieht. Gibt es Fäden oder Kleckse, die Düse in 5-°C-Schritten kühler stellen.
 
 ## Filament-Einstellungen PETG
 

@@ -62,3 +62,5 @@ Mit 500 g kommst du gut durch das ganze Set. Am besten mischst du für mehrere k
 
 ### Für die PLA-Wood-Blattstütze
 Die Stütze komplett, also auch die Spitze, 2× dünn einstreichen und zum Trocknen hängend an einem Draht befestigen.
+
+**Totholz-Moosstab:** Er ist dauerhaft nass, deshalb innen und außen versiegeln. Außen mit einem Borstenpinsel in die Furchen und Schlitze tupfen, innen das Harz mit einem langen Pinsel verteilen oder einmal durchlaufen lassen und überschüssiges Harz unten abtropfen lassen. Die Drainagelöcher im Zapfen danach freistechen. Pro Teil reichen ca. 20–25 g.

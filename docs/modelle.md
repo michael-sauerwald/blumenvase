@@ -29,6 +29,10 @@ Klicke links auf ein Teil. Mit der Maus drehst du es, mit dem Mausrad zoomst du.
 <li data-f="models/set/13_topf_D240_H240_vase.stl" data-wood="0">Topf Ø240 × 240</li>
 <li data-f="models/set/14_sockel_D240_PLAwood.stl" data-wood="1">Sockel Ø240 (PLA Wood)</li>
 <li data-f="models/set/15_randring_D240.stl" data-wood="1">Randring Ø240</li>
+<li data-f="models/moosstab/16_moosstab_kopfstueck_kurz_PLAwood.stl" data-wood="1">Moosstab Kopfstück kurz (PLA Wood)</li>
+<li data-f="models/moosstab/17_moosstab_kopfstueck_lang_PLAwood.stl" data-wood="1">Moosstab Kopfstück lang (PLA Wood)</li>
+<li data-f="models/moosstab/18_moosstab_verlaengerung_PLAwood.stl" data-wood="1">Moosstab Verlängerung (PLA Wood)</li>
+<li data-f="models/moosstab/19_moosstabfuss_D110_stab40.stl" data-wood="0">Moosstab-Fuß klein Ø110</li>
 </ul>
 <div id="stage3d"><div id="info"></div></div>
 </div>

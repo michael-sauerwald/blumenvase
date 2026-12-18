@@ -46,3 +46,13 @@ title: Fotostory
 <figure><img src="renders/groesster_topf_mit_sockel.png" alt="Größter Topf mit Sockel"><figcaption><b>Die große Variante.</b> Ø240 mit Holzsockel und Randring für richtig große Exemplare.</figcaption></figure>
 </div>
 </div>
+
+<div class="plate">
+<div class="num">Tafel V · Truncus putridus</div>
+<h2>Der Totholz-Moosstab</h2>
+<figure><img src="story/5a.jpg" alt="Topf Ø140 mit Totholz-Moosstab"><figcaption><b>Der kurze Stab im Topf Ø140.</b> Das Kopfstück steckt im kleinen Fuß unter den Steinen und ist innen mit Moos gefüllt. Die ersten Luftwurzeln legen sich an die Borke und wachsen durch die Schlitze hinein.</figcaption></figure>
+<div class="details">
+<figure><img src="story/5b.jpg" alt="Baukasten Moosstab"><figcaption><b>Er wächst mit.</b> Links das kurze Kopfstück im Fuß Ø110 für den Topf Ø140. Rechts der Ausbau für später: Verlängerung im großen Fuß, oben drauf das lange Kopfstück. Alle Teile stecken mit dem gleichen Zapfen Ø40 ineinander.</figcaption></figure>
+</div>
+</div>
+
