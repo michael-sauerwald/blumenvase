@@ -1,6 +1,7 @@
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from scene import *
 S=os.environ.get('SETDIR',os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../models/set/'))
+MS=os.environ.get('MOOSDIR',os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../models/moosstab/'))
 SHOT=sys.argv[-3]; OUT=sys.argv[-2]; SAMPLES=int(sys.argv[-1])
 
 def mat_root():
@@ -127,4 +128,31 @@ elif SHOT=='4a':
     big_scene(); scene_common((0.55,-1.2,0.55),(0,0,0.26),lens=35)
 elif SHOT=='4b':  # Stabfuß beim Befüllen
     big_scene(empty=True); scene_common((0.25,-0.45,0.40),(0,0,0.07),lens=40); cam((0.25,-0.45,0.40),(0,0,0.07),40,8)
+elif SHOT=='5a':  # Totholz-Moosstab (kurz) im Topf Ø140
+    M=materials(); Mr=mat_root(); W=MS
+    holz=mat_noise('Totholz',(0.06,0.035,0.018),(0.24,0.15,0.075),60,0.75,0.25)
+    manifold_obj('topf',hollow_pot(140,130,5,lip=3),M['petg'],smooth=False)
+    stl_obj(W+'19_moosstabfuss_D110_stab40.stl',M['petg'],(0,0,1.2))
+    stl_obj(W+'16_moosstab_kopfstueck_kurz_PLAwood.stl',holz,(0,0,4.2),(0,0,math.radians(150)))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=19.8*MM,depth=0.14,location=(0,0,0.115)); bpy.context.object.data.materials.append(M['moos'])
+    fill(140,1.1,1.2,30,22,95,M)
+    wall_roots(140,35,100,22,Mr,seed=11)
+    rnd=random.Random(5)
+    for i in range(9):   # Luftwurzeln klettern am Stamm hoch und in die Öffnungen
+        a=rnd.uniform(0,2*math.pi); z=rnd.uniform(110,165)
+        root((27*math.cos(a),27*math.sin(a),z),(-math.sin(a)*0.4,math.cos(a)*0.4,-1),rnd.uniform(20,40),Mr,thick=0.7,seed=40+i)
+    plant(38,25,95,4,120,80,200,M,seed=12)
+    scene_common((0.16,-0.55,0.26),(0,0,0.13),lens=42); cam((0.16,-0.55,0.26),(0,0,0.13),42,8)
+elif SHOT=='5b':  # Baukasten: Fuß + Verlängerung + Kopfstück
+    M=materials(); W=MS
+    holz=mat_noise('Totholz',(0.06,0.035,0.018),(0.24,0.15,0.075),60,0.75,0.25)
+    stl_obj(S+'07_moosstabfuss_D140_stab40.stl',M['petg'],(60,40,0))
+    stl_obj(W+'18_moosstab_verlaengerung_PLAwood.stl',holz,(60,40,3))
+    stl_obj(W+'17_moosstab_kopfstueck_lang_PLAwood.stl',holz,(60,40,3+195))
+    stl_obj(W+'19_moosstabfuss_D110_stab40.stl',M['petg'],(-80,-10,0))
+    stl_obj(W+'16_moosstab_kopfstueck_kurz_PLAwood.stl',holz,(-80,-10,3))
+    for (x,y,z0,h) in ((60,40,45,400),(-80,-10,45,140)):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=19.8*MM,depth=h*MM,location=(x*MM,y*MM,(z0+h/2)*MM)); bpy.context.object.data.materials.append(M['moos'])
+    scene_common((0.05,-0.85,0.40),(-0.01,0,0.21),lens=50); cam((0.05,-0.85,0.40),(-0.01,0,0.21),50,8)
+    res=(900,1100)
 render(OUT,res=res)

@@ -25,13 +25,17 @@ title: Set & Ablauf
 | 13 Topf groß+ (mit Randwulst) | [13_topf_D240_H240_vase.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/13_topf_D240_H240_vase.stl) | Ø246 × 240 | Vasenmodus |
 | 14 Schalensockel mit Griffmulden | [14_sockel_D240_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/14_sockel_D240_PLAwood.stl) | Ø251 × 40 | normal, PLA Wood oder PETG |
 | 15 Randring (unter den Wulst) | [15_randring_D240.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/set/15_randring_D240.stl) | Ø249 × 10 | normal, PLA Wood oder PETG |
+| 16 Moosstab Kopfstück kurz (Totholz) | [16_moosstab_kopfstueck_kurz_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/16_moosstab_kopfstueck_kurz_PLAwood.stl) | Ø62 × 194 | normal, PLA Wood |
+| 17 Moosstab Kopfstück lang (Totholz) | [17_moosstab_kopfstueck_lang_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/17_moosstab_kopfstueck_lang_PLAwood.stl) | Ø63 × 250 | normal, PLA Wood |
+| 18 Moosstab Verlängerung (Totholz) | [18_moosstab_verlaengerung_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/18_moosstab_verlaengerung_PLAwood.stl) | Ø63 × 235 | normal, PLA Wood |
+| 19 Moosstab-Fuß klein (für Topf Ø140) | [19_moosstabfuss_D110_stab40.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/19_moosstabfuss_D110_stab40.stl) | Ø110 × 45 | normal |
 
 ## Ablauf: Knolle → Pflanze
 
 1. **Knollenbox + Gitter + Deckel:** Unten in der Box steht 1–2 cm Wasser als Reservoir. Darüber liegt auf 6 Füßen (25 mm) das **Knollengitter** mit 7 Ringmulden. Die Knollen liegen in den Ringen auf einer dünnen Schicht Moos oder Perlite, also über dem Wasser und nicht darin, so faulen sie nicht. Die Luftfeuchte steigt aus dem Reservoir auf. Nachgefüllt wird durch das **Gießrohr** am Rand, ohne die Knollen zu stören. Temperatur 22–26 °C. Am Anfang alle Lüftungslöcher mit Stopfen schließen und sie nach und nach öffnen, sobald Blätter kommen.
 2. **Einzelbecher + Deckel:** Wenn Wurzeln und das erste Blatt da sind, kommt jede Knolle einzeln in einen Becher. Durch die Wand sieht man die Wurzeln.
 3. **Zwischentopf Ø110** und danach **Topf Ø140** oder **Ø180**.
-4. **Moosstab-Fuß** unter die Steine am Topfboden legen. Er hält den Moosstab aufrecht, die Löcher lassen das Wasser durch.
+4. **Moosstab-Fuß** unter die Steine am Topfboden legen. Er hält den Moosstab aufrecht, die Löcher lassen das Wasser durch. Im Topf Ø140 nimmst du den kleinen Fuß 19 (Ø110), ab Ø180 den Fuß 07. Hinein kommt der [Totholz-Moosstab](#moosstab-im-totholz-stil), der mit der Pflanze mitwächst.
 5. **Etiketten** für Sorte und Datum. Die **Blattstütze** ist für schwere Blätter, denn Alocasia rankt nicht.
 
 Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserreservoir hinein, darüber Moos. Der Wasserstand ist durch die Wand sichtbar und sollte unter dem Moos bleiben.
@@ -46,6 +50,8 @@ Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserrese
 | ![](img/07_moosstabfuss_D140_stab40.png) | ![](img/08_steckeetikett.png) | ![](img/09_blattstuetze_ast_PLAwood.png) |
 | ![](img/10_knollengitter_D148.png) | ![](img/11_gitterfuss_25mm_6x.png) | ![](img/12_giessrohr_D17_H95.png) |
 | ![](img/13_topf_D240_H240_vase.png) | ![](img/14_sockel_D240_PLAwood.png) | ![](img/15_randring_D240.png) |
+| ![](img/16_moosstab_kopfstueck_kurz_PLAwood.png) | ![](img/17_moosstab_kopfstueck_lang_PLAwood.png) | ![](img/18_moosstab_verlaengerung_PLAwood.png) |
+| ![](img/19_moosstabfuss_D110_stab40.png) | | |
 
 ## Material und Druckzeit pro Teil
 
@@ -71,8 +77,12 @@ Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserrese
 | 13 Topf Ø240 | PETG | ~608 g | ~14 h 00 min | ~110 g |
 | 14 Sockel Ø240 | PLA Wood | ~186 g | ~11 h 00 min | ~25 g |
 | 15 Randring Ø240 | PETG | ~21 g | ~1 h 15 min | – |
+| 16 Moosstab Kopfstück kurz | PLA Wood | ~110 g | ~5 h | ~20 g |
+| 17 Moosstab Kopfstück lang | PLA Wood | ~150 g | ~7 h | ~25 g |
+| 18 Moosstab Verlängerung | PLA Wood | ~155 g | ~7 h | ~25 g |
+| 19 Moosstab-Fuß klein | PETG | ~35 g | ~2 h | – |
 
-**Komplettes Set** (alle Teile je einmal, dazu 12 Stopfen, 6 Füße und 4 Etiketten, ohne Testzylinder): ca. **1,65 kg PETG** und **ca. 200 g PLA Wood**. Die Druckzeit liegt bei ca. **55 Stunden**, die drei großen Töpfe und der Sockel machen davon gut 35 Stunden aus. Der massive Fuß kostet dabei viel Material: Allein beim Ø240 sind es knapp 300 g. Weil dort der Sockel das Gewicht trägt, reichen für den Ø240 auch 10 Bodenschichten (3 mm), das spart ca. 140 g. Epoxid brauchst du ca. **330 g**, deine 500 g reichen also für das ganze Set. Kleinteile wie Stopfen, Füße und Etiketten am besten gemeinsam auf eine Platte legen, dann fällt das Aufheizen nur einmal an.
+**Komplettes Set** (Teile 01–15 je einmal, dazu 12 Stopfen, 6 Füße und 4 Etiketten, ohne Testzylinder): ca. **1,65 kg PETG** und **ca. 200 g PLA Wood**. Die Druckzeit liegt bei ca. **55 Stunden**, die drei großen Töpfe und der Sockel machen davon gut 35 Stunden aus. Der massive Fuß kostet dabei viel Material: Allein beim Ø240 sind es knapp 300 g. Weil dort der Sockel das Gewicht trägt, reichen für den Ø240 auch 10 Bodenschichten (3 mm), das spart ca. 140 g. Epoxid brauchst du ca. **330 g**, deine 500 g reichen also für das ganze Set. Kleinteile wie Stopfen, Füße und Etiketten am besten gemeinsam auf eine Platte legen, dann fällt das Aufheizen nur einmal an.
 
 ## Der größte Topf: Ø240 × 240 mit Sockel
 
@@ -86,3 +96,27 @@ Eine einzelne Wand von 1,1 mm ist bei 24 cm Durchmesser und nassem Moos die Schw
 - **Epoxid:** außen 2 Schichten plus eine zusätzliche Schicht unten und am Rand, wie beim 18er Topf. Verbrauch ca. 110 g.
 - Druck wie beim 18er: 1,1 mm Linienbreite, 0,3 mm Schichthöhe, 20 mm/s. Das dauert etwa 6–7 Stunden.
 - PLA Wood muss wie die Blattstütze mit Epoxid versiegelt werden, weil im Sockel Feuchtigkeit stehen kann.
+
+## Moosstab im Totholz-Stil
+{: #moosstab-im-totholz-stil}
+
+![Totholz-Moosstab: kurz im kleinen Fuß und lang mit Verlängerung](story/5b.jpg)
+
+Der Moosstab sieht aus wie ein morscher, hohler Stamm und wird aus **PLA Wood** gedruckt. Die Borke ist in Leisten und Platten zerbrochen. In allen Furchen sitzen versetzte Schlitze, dazu kommen große Faulfenster und Astlöcher. Gut 30 % der Wand sind offen, ähnlich wie bei einem gekauften Gittermoosstab, damit Luftwurzeln hineinwachsen und das Moos atmet.
+
+**Baukasten:** Jedes Teil hat unten einen Zapfen Ø40 × 40 mm. Er passt in beide Füße (07 und 19) und genauso in die Bohrung jedes anderen Stücks. Eine 45°-Fase dient als Anschlag.
+
+| Aufbau | Teile | Höhe über dem Fuß |
+|---|---|---|
+| Topf Ø140 | Fuß 19 + Kopfstück kurz 16 | ca. 19 cm |
+| Topf Ø180 | Fuß 07 + Kopfstück lang 17 | ca. 25 cm |
+| Wächst weiter | Fuß + Verlängerung 18 + Kopfstück 16 oder 17 | ca. 39 bzw. 45 cm |
+
+Beim Umtopfen ziehst du Fuß und Stab zusammen mit dem Wurzelballen um. Wird der Stab zu kurz, ziehst du das Kopfstück ab, steckst die Verlängerung in den Stab und das Kopfstück oben drauf. Die Verlängerung hat oben einen geraden Rand, damit das nächste Stück sauber aufsitzt.
+
+**Befüllen:** Die Bohrung hat Ø41 mm. Feuchtes Sphagnum von oben locker hineinstopfen, am besten mit einem Kochlöffelstiel nachdrücken. Im Zapfenboden sitzen 7 Löcher, durch die das Wasser abläuft.
+
+**Drucken:** stehend, ohne Stützen, mit Profil [D PLA Wood](einstellungen.html#d-pla-wood). Alle Öffnungen laufen oben und unten spitz zu, deshalb geht es ohne Stützen. Die Wand ist überall mindestens 2,4 mm dick. Danach unbedingt mit Epoxid versiegeln, innen und außen, weil der Stab dauerhaft nass ist (siehe [Epoxid](epoxid.html#für-die-pla-wood-blattstütze)).
+
+**Eigenes Muster:** `python scripts/moosstab_generator.py models/moosstab 11` erzeugt mit einer anderen Zahl am Ende ein anderes Rinden- und Lochmuster.
+
