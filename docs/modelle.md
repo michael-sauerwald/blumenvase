@@ -33,6 +33,9 @@ Klicke links auf ein Teil. Mit der Maus drehst du es, mit dem Mausrad zoomst du.
 <li data-f="models/moosstab/17_moosstab_kopfstueck_lang_PLAwood.stl" data-wood="1">Moosstab Kopfstück lang (PLA Wood)</li>
 <li data-f="models/moosstab/18_moosstab_verlaengerung_PLAwood.stl" data-wood="1">Moosstab Verlängerung (PLA Wood)</li>
 <li data-f="models/moosstab/19_moosstabfuss_D110_stab40.stl" data-wood="0">Moosstab-Fuß klein Ø110</li>
+<li data-f="models/moosstab/20_moosstab_adapter_plus50.stl" data-wood="0">Moosstab-Adapter +5 cm</li>
+<li data-f="models/moosstab/20_moosstab_adapter_plus70.stl" data-wood="0">Moosstab-Adapter +7 cm</li>
+<li data-f="models/moosstab/20_moosstab_adapter_plus90.stl" data-wood="0">Moosstab-Adapter +9 cm</li>
 </ul>
 <div id="stage3d"><div id="info"></div></div>
 </div>
