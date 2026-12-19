@@ -253,6 +253,33 @@ def stabfuss(plate_d, pole_d, h=45, wall=2.5):
     return m - cyl(h + 2, ri).translate((0, 0, 3))
 
 
+def adapter(lift, r_out=23.5, clr=0.6):
+    """PETG-Zwischenstück zwischen Fuß und Moosstab: hebt den Stab um `lift` mm.
+    Unten Zapfen Ø40 (wie die Stammteile), oben Muffe Ø41,2 für den Zapfen des
+    Kopfstücks (wie im Fuß). Das Kopfstück liegt mit seiner Fase auf dem Rand auf."""
+    cyl = lambda hh, r, r2=None: Manifold.cylinder(hh, r, r if r2 is None else r2, 120)
+    ri = SPIG_R + clr                                   # Muffenbohrung r20,6
+    assert lift >= SPIG_H + 5, 'Muffe braucht mindestens 45 mm'
+    m = cyl(SPIG_H, SPIG_R)                             # Zapfen unten
+    m += cyl(3.5, SPIG_R, r_out).translate((0, 0, SPIG_H))   # 45°-Fase statt Überhang
+    m += cyl(lift - 3.5, r_out).translate((0, 0, SPIG_H + 3.5))
+    top = SPIG_H + lift
+    m -= cyl(SPIG_H + 2, ri).translate((0, 0, top - SPIG_H))   # Muffe, 40 mm tief
+    m -= cyl(top, SPIG_RI).translate((0, 0, 2.4))       # durchgehender Moos-/Wasserkanal
+    for i in range(7):                                  # Drainage im Boden
+        x, y = (0, 0) if i == 0 else (9 * math.cos(i * math.pi / 3), 9 * math.sin(i * math.pi / 3))
+        m -= Manifold.cylinder(5, 2.5, 2.5, 24).translate((x, y, -1))
+    z0, z1 = SPIG_H + 6, top - SPIG_H - 4               # Schlitze unterhalb der Muffe
+    if z1 - z0 >= 14:
+        hgt = z1 - z0; w = 5.0
+        lensp = CrossSection([[(0, -hgt / 2), (w / 2, -hgt / 2 + w), (w / 2, hgt / 2 - w), (0, hgt / 2),
+                               (-w / 2, hgt / 2 - w), (-w / 2, -hgt / 2 + w)]])
+        sl = Manifold.extrude(lensp, 30).rotate((-90, 0, 0)).translate((0, 0, (z0 + z1) / 2))
+        for k in range(6):
+            m -= sl.rotate((0, 0, 60 * k + 30))
+    return m
+
+
 def save(m, name):
     m = m.simplify(0.06)   # Dateigröße begrenzen: Abweichung max. 0,06 mm
     me = m.to_mesh(); t = trimesh.Trimesh(me.vert_properties[:, :3], me.tri_verts)
@@ -271,3 +298,5 @@ if __name__ == '__main__':
     save(build('bruch', SEED, 195.0), '17_moosstab_kopfstueck_lang_PLAwood')
     save(build('flach', SEED + 1, 195.0), '18_moosstab_verlaengerung_PLAwood')
     save(stabfuss(110, 40), '19_moosstabfuss_D110_stab40')
+    for lift in (50, 70, 90):   # PETG-Adapter: hebt den Stab um 5 / 7 / 9 cm
+        save(adapter(lift), f'20_moosstab_adapter_plus{lift}')

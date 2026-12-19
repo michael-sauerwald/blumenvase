@@ -35,6 +35,7 @@ Jedes Modell gehört zu einem von vier Profilen. In der Tabelle stehen das Profi
 | 15 Randring Ø240 | [B Normale Teile](#b-normale-teile) | PETG; kein Rand, er ist fast so breit wie das Bett |
 | 16–18 Totholz-Moosstab | [D PLA Wood](#d-pla-wood) | Stehend, ohne Stützen; Wandlinien 4, Rand 5 mm (schmal und hoch) |
 | 19 Moosstab-Fuß klein | [B Normale Teile](#b-normale-teile) | – |
+| 20 Moosstab-Adapter | [B Normale Teile](#b-normale-teile) | Stehend mit dem Zapfen nach unten, ohne Stützen (45°-Fase am Absatz) |
 | Innenringe Ø180 / Ø240 (Variante) | [B Normale Teile](#b-normale-teile) | Alle drei Ringe auf eine Platte |
 
 > **Wichtig:** Der Vasenmodus gilt in Bambu Studio immer für die ganze Platte. Gefäße aus Profil A deshalb **allein** drucken und nie zusammen mit Deckeln oder Kleinteilen auf eine Platte legen.
