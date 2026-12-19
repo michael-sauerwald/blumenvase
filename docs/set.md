@@ -29,6 +29,9 @@ title: Set & Ablauf
 | 17 Moosstab Kopfstück lang (Totholz) | [17_moosstab_kopfstueck_lang_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/17_moosstab_kopfstueck_lang_PLAwood.stl) | Ø63 × 250 | normal, PLA Wood |
 | 18 Moosstab Verlängerung (Totholz) | [18_moosstab_verlaengerung_PLAwood.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/18_moosstab_verlaengerung_PLAwood.stl) | Ø63 × 235 | normal, PLA Wood |
 | 19 Moosstab-Fuß klein (für Topf Ø140) | [19_moosstabfuss_D110_stab40.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/19_moosstabfuss_D110_stab40.stl) | Ø110 × 45 | normal |
+| 20 Moosstab-Adapter +5 cm | [20_moosstab_adapter_plus50.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/20_moosstab_adapter_plus50.stl) | Ø47 × 90 | normal, PETG |
+| 20 Moosstab-Adapter +7 cm | [20_moosstab_adapter_plus70.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/20_moosstab_adapter_plus70.stl) | Ø47 × 110 | normal, PETG |
+| 20 Moosstab-Adapter +9 cm | [20_moosstab_adapter_plus90.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/20_moosstab_adapter_plus90.stl) | Ø47 × 130 | normal, PETG |
 
 ## Ablauf: Knolle → Pflanze
 
@@ -51,7 +54,8 @@ Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserrese
 | ![](img/10_knollengitter_D148.png) | ![](img/11_gitterfuss_25mm_6x.png) | ![](img/12_giessrohr_D17_H95.png) |
 | ![](img/13_topf_D240_H240_vase.png) | ![](img/14_sockel_D240_PLAwood.png) | ![](img/15_randring_D240.png) |
 | ![](img/16_moosstab_kopfstueck_kurz_PLAwood.png) | ![](img/17_moosstab_kopfstueck_lang_PLAwood.png) | ![](img/18_moosstab_verlaengerung_PLAwood.png) |
-| ![](img/19_moosstabfuss_D110_stab40.png) | | |
+| ![](img/19_moosstabfuss_D110_stab40.png) | ![](img/20_moosstab_adapter_plus50.png) | ![](img/20_moosstab_adapter_plus70.png) |
+| ![](img/20_moosstab_adapter_plus90.png) | | |
 
 ## Material und Druckzeit pro Teil
 
@@ -81,6 +85,7 @@ Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserrese
 | 17 Moosstab Kopfstück lang | PLA Wood | ~150 g | ~7 h | ~25 g |
 | 18 Moosstab Verlängerung | PLA Wood | ~155 g | ~7 h | ~25 g |
 | 19 Moosstab-Fuß klein | PETG | ~35 g | ~2 h | – |
+| 20 Moosstab-Adapter +5 / +7 / +9 cm | PETG | ~50 / 65 / 85 g | ~1 h 30 / 2 h / 2 h 30 | – |
 
 **Komplettes Set** (Teile 01–15 je einmal, dazu 12 Stopfen, 6 Füße und 4 Etiketten, ohne Testzylinder): ca. **1,65 kg PETG** und **ca. 200 g PLA Wood**. Die Druckzeit liegt bei ca. **55 Stunden**, die drei großen Töpfe und der Sockel machen davon gut 35 Stunden aus. Der massive Fuß kostet dabei viel Material: Allein beim Ø240 sind es knapp 300 g. Weil dort der Sockel das Gewicht trägt, reichen für den Ø240 auch 10 Bodenschichten (3 mm), das spart ca. 140 g. Epoxid brauchst du ca. **330 g**, deine 500 g reichen also für das ganze Set. Kleinteile wie Stopfen, Füße und Etiketten am besten gemeinsam auf eine Platte legen, dann fällt das Aufheizen nur einmal an.
 
@@ -111,8 +116,11 @@ Der Moosstab sieht aus wie ein morscher, hohler Stamm und wird aus **PLA Wood** 
 | Topf Ø140 | Fuß 19 + Kopfstück kurz 16 | ca. 19 cm |
 | Topf Ø180 | Fuß 07 + Kopfstück lang 17 | ca. 25 cm |
 | Wächst weiter | Fuß + Verlängerung 18 + Kopfstück 16 oder 17 | ca. 39 bzw. 45 cm |
+| Stab sitzt zu tief | Fuß + Adapter 20 (PETG) + Kopfstück | 5, 7 oder 9 cm höher |
 
 Beim Umtopfen ziehst du Fuß und Stab zusammen mit dem Wurzelballen um. Wird der Stab zu kurz, ziehst du das Kopfstück ab, steckst die Verlängerung in den Stab und das Kopfstück oben drauf. Die Verlängerung hat oben einen geraden Rand, damit das nächste Stück sauber aufsitzt.
+
+**Adapter (PETG):** Sitzt das PLA Wood zu tief im Substrat, steckst du zwischen Fuß und Stab einen Adapter aus PETG. Unten hat er denselben Zapfen Ø40 wie die Stammteile, oben eine 40 mm tiefe Muffe Ø41,2 wie im Fuß, und das Kopfstück liegt mit seiner Fase auf dem Rand auf. Den Adapter gibt es mit +5, +7 und +9 cm. Er ist innen durchgehend hohl, damit Moos und Wasser durchgehen. Die längeren Varianten haben zusätzlich seitliche Schlitze für die Wurzeln. Da PETG im nassen Bereich unempfindlich ist, braucht der Adapter kein Epoxid.
 
 **Befüllen:** Die Bohrung hat Ø41 mm. Feuchtes Sphagnum von oben locker hineinstopfen, am besten mit einem Kochlöffelstiel nachdrücken. Im Zapfenboden sitzen 7 Löcher, durch die das Wasser abläuft.
 
