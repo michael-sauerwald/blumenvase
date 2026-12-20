@@ -11,6 +11,7 @@
 {% assign items = "index.html|Start,set.html|Set & Ablauf,fotostory.html|Fotostory,modelle.html|3D-Modelle,druck.html|Druck,einstellungen.html|Einstellungen,epoxid.html|Epoxid,bilder.html|Bilder,anpassen.html|Anpassen" | split: "," %}
 {% for it in items %}{% assign p = it | split: "|" %}<a href="{{ p[0] | relative_url }}" {% if page.url == '/' and p[0]=='index.html' %}class="on"{% elsif page.url contains p[0] %}class="on"{% endif %}>{{ p[1] }}</a>{% endfor %}
 </nav></div></header>
+<script>var a=document.querySelector('nav a.on');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});</script>
 <main><div class="wrap">
 {{ content }}
 </div></main>
