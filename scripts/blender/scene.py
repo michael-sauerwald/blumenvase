@@ -180,8 +180,16 @@ def petiole_with_leaf(base,direction,height,length_out,leaf_L,leaf_W,mats,droop=
     lf.location=p1
     return o,lf
 
-def scene_common(cam_loc,cam_target,lens=50,floor='holz',mat=True):
+def scene_common(cam_loc,cam_target,lens=50,floor='holz',mat=True,room=True):
     sc=bpy.context.scene
+    if room:
+        # Wohnraum statt Studio-Boden (scripts/blender/room.py)
+        import room as R
+        R.build_room(materials(),runner=mat)
+        bpy.ops.object.camera_add(location=cam_loc); c=bpy.context.object; c.data.lens=lens
+        c.rotation_euler=(Vector(cam_target)-Vector(cam_loc)).to_track_quat('-Z','Y').to_euler(); sc.camera=c
+        c.data.dof.use_dof=True; c.data.dof.focus_distance=(Vector(cam_target)-Vector(cam_loc)).length; c.data.dof.aperture_fstop=4.0
+        return
     bpy.ops.mesh.primitive_plane_add(size=6,location=(0,0,0)); fl=bpy.context.object
     fl.data.materials.append(mat_wood_floor() if floor=='holz' else mat_simple('Matte',(0.03,0.03,0.035),0.8))
     if mat:
