@@ -45,6 +45,9 @@ footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--sepia);font-s
 .viewer li{padding:7px 12px;border-bottom:1px solid var(--rule);cursor:pointer;font-size:16px}
 .viewer li:hover,.viewer li.on{background:var(--paper2);color:var(--green)}
 #stage3d{height:560px;border:1px solid var(--rule);background:linear-gradient(#fbf8ef,#efe7d3);position:relative}
+.viewer>*{min-width:0}
+#stage3d{overflow:hidden}
+#stage3d canvas{display:block;width:100%;height:100%}
 #info{position:absolute;left:12px;bottom:10px;font-style:italic;color:var(--sepia);font-size:15px}
 @media(max-width:700px){.viewer{grid-template-columns:1fr}#stage3d{height:400px}}
 /* Fotostory */
