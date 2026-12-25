@@ -47,7 +47,7 @@ Verwendetes Harz: **SANAAA Epoxidharz transparent, 1:1, 500 g** (Beschichtungsha
 ### Aushärten und Pflanzenverträglichkeit
 - Nach 24–48 Stunden ist die Oberfläche grifffest. Voll ausgehärtet ist das Harz bei 20–25 °C nach **ca. 7 Tagen**. Unter 18 °C dauert es länger, und das Harz kann klebrig bleiben.
 - Erst dann bepflanzen, vorher einmal mit lauwarmem Wasser ausspülen. Ausgehärtetes Epoxid ist inert. Klebrige Stellen bedeuten ein falsches Mischverhältnis, solche Töpfe nicht bepflanzen.
-- **UV:** Das Produkt nennt keine UV-Stabilisierung. Die meisten Epoxide vergilben langsam im Sonnenlicht, deshalb hell, aber ohne pralle Sonne aufstellen. Alocasien mögen das ohnehin.
+- **UV:** Das Produkt nennt keine UV-Stabilisierung. Die meisten Epoxide vergilben langsam im Sonnenlicht, deshalb hell, aber ohne pralle Sonne aufstellen. Die meisten [Zimmerpflanzen hier](pflanzen.html) mögen das ohnehin. Mehr dazu unter [Licht](licht.html).
 
 ### Verbrauch (grob, inkl. Verlust)
 | Gefäß | innen (1×) | außen (2×) | gesamt |

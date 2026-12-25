@@ -6,7 +6,7 @@ title: Modelle anpassen
 ## Modelle anpassen
 
 ```bash
-pip install numpy manifold3d trimesh matplotlib bpy
+pip install numpy manifold3d trimesh networkx matplotlib bpy
 python3 scripts/topf_generator.py 160 180 5 mein_topf.stl   # Durchmesser Höhe Bodenradius Ausgabe
 python3 scripts/set_generator.py models/set                 # erzeugt das komplette Set neu
 python3 scripts/render_previews.py .                        # Vorschaubilder neu rendern

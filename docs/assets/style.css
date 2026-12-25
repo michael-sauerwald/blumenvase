@@ -9,8 +9,8 @@ header.site .wrap{display:flex;align-items:center;gap:18px;padding-top:18px;padd
 header.site img{width:42px}
 .brand{font:600 30px/1 'Cormorant Garamond',serif;color:var(--green);text-decoration:none;letter-spacing:.02em}
 .brand small{display:block;font:italic 15px 'EB Garamond',serif;color:var(--sepia);letter-spacing:0;margin-top:4px}
-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.06em;font-size:17px;border-bottom:1px solid transparent}
+nav{margin-left:auto;display:flex;gap:4px 13px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-variant:small-caps;letter-spacing:.04em;font-size:16px;border-bottom:1px solid transparent}
 nav a:hover,nav a.on{color:var(--green);border-bottom-color:var(--green)}
 main{padding:36px 0 60px}
 h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--green);font-weight:600;line-height:1.2}
@@ -90,3 +90,13 @@ td a,td code,p code,li code{overflow-wrap:anywhere}
  .viewer ul{max-height:180px}
  footer{font-size:14px;padding:18px 0}
 }
+/* Pflanzenkarten */
+.plants{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}
+.plant{background:#fbf8ef;border:1px solid var(--rule);padding:14px 18px;font-size:16px;line-height:1.5;scroll-margin-top:16px}
+.plant h3{margin:.1em 0 0}
+.plant .latin{font-style:italic;color:var(--sepia);font-size:15px}
+.plant p{margin:.6em 0}
+.plant dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:.6em 0 0;border-top:1px solid var(--rule);padding-top:8px;font-size:15px;line-height:1.4}
+.plant dt{font-variant:small-caps;letter-spacing:.05em;color:var(--green)}
+.plant dd{margin:0}
+.plant .note{font-style:italic;color:var(--sepia);font-size:15px;line-height:1.4}

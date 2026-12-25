@@ -1,17 +1,32 @@
 ---
 layout: default
-title: Transparente Töpfe & Alocasia-Set
+title: Zimmerpflanzen im klaren Topf
 ---
 
-# Transparente Töpfe & Alocasia-Set
+# Zimmerpflanzen im klaren Topf
 
-Möglichst durchsichtige Pflanzgefäße aus **transluzentem PETG**, gedruckt im **Vasenmodus** auf einem **Bambu Lab A1** mit **0,6-mm-Düse** und veredelt mit **2K-Epoxidharz**. Dazu kommt ein Set, das eine Alocasia von der Knolle bis zur großen Pflanze begleitet.
+Hier geht es um Zimmerpflanzen, bei denen man Wurzeln und Wasserstand sehen kann: um **Alocasien**, die aus der Knolle wachsen, und um **Kletterpflanzen** wie Monstera, Philodendron und Efeutute am Moosstab. Du findest Pflegewerte, Tipps zum Licht und alle Teile zum Selberdrucken.
+
+Die Gefäße sind aus **transluzentem PETG**, gedruckt im **Vasenmodus** auf einem **Bambu Lab A1** mit **0,6-mm-Düse** und veredelt mit **2K-Epoxidharz**.
 
 ![Großer Topf](renders/grosser_topf_alocasia.png)
 
 > **Hinweis:** Die Renderings sind computergenerierte Visualisierungen (Blender/Cycles), keine Fotos echter Drucke. Pflanzen, Moos und Knollen sind vereinfacht.
 
-## Vom Knöllchen zur Pflanze
+## Zwei Wege, ein Baukasten
+
+<div class="plants">
+<article class="plant"><h3>Aus der Knolle</h3><div class="latin">Alocasia, Caladium</div>
+<p>Start in der Knollenbox über einem Wasserreservoir, dann Becher, Zwischentopf und Endtopf. Diese Pflanzen klettern nicht und brauchen <b>keinen Moosstab</b>.</p>
+<p><a href="set.html#weg-a">Ablauf ab der Knolle</a></p></article>
+<article class="plant"><h3>Am Moosstab</h3><div class="latin">Monstera, Philodendron, Efeutute …</div>
+<p>Sie halten sich mit Luftwurzeln fest. Der Totholz-Moosstab steckt im Topfboden und wird mit Verlängerungen höher.</p>
+<p><a href="set.html#weg-b">Ablauf mit Moosstab</a></p></article>
+</div>
+
+Welche Pflanze wohin gehört, steht unter [Pflanzen](pflanzen.html). Wie hell sie stehen sollte und wann sich eine Lampe lohnt, erklärt die Seite [Licht](licht.html).
+
+## Alocasia: vom Knöllchen zur Pflanze
 
 <div class="timeline">
 <div class="stage" data-n="I"><div><h3>Knollenbox mit Gitter</h3><div class="latin">Stadium tuberis · Keimung</div>
@@ -24,11 +39,17 @@ Möglichst durchsichtige Pflanzgefäße aus **transluzentem PETG**, gedruckt im 
 <p>Wenn 2–3 Blätter da sind, kommt die Pflanze in den Zwischentopf. Unten liegen Steine als Reservoir, der Wasserstand ist immer sichtbar.</p></div>
 <div class="card"><b>Teile</b><br>Topf Ø110 × 120 · Etikett</div></div>
 <div class="stage" data-n="IV"><div><h3>Endtopf</h3><div class="latin">Stadium maturum · ausgewachsen</div>
-<p>Die große Alocasia steht im Topf Ø140 oder Ø180 mit Randwulst. Bei Bedarf hält der Moosstab-Fuß einen Stab, und die Blattstütze aus PLA Wood stützt schwere Blätter.</p></div>
-<div class="card"><b>Teile</b><br>Topf Ø140, Ø180 oder Ø240 mit Holzsockel und Randring · Totholz-Moosstab mit Fuß · Blattstütze</div></div>
+<p>Die große Alocasia steht im Topf Ø140 oder Ø180 mit Randwulst. Schwere Blätter hält die Blattstütze aus PLA Wood, einen Moosstab braucht sie nicht.</p></div>
+<div class="card"><b>Teile</b><br>Topf Ø140, Ø180 oder Ø240 mit Holzsockel und Randring · Blattstütze</div></div>
 </div>
 
-*Wie das in Benutzung aussieht, zeigt die [Fotostory](fotostory.html).*
+## Kletterpflanzen am Moosstab
+
+![Kletterpflanze am Totholz-Moosstab](story/4a.jpg)
+
+Kletterpflanzen ziehen als Steckling oder Jungpflanze direkt in den Topf Ø140 oder Ø180. Der Stab steckt in einem Fuß unter den Steinen und ist mit feuchtem Moos gefüllt, in das die Luftwurzeln einwachsen. Wird die Pflanze größer, kommt eine Verlängerung dazwischen. Maße und Aufbau stehen unter [Totholz-Moosstab](set.html#moosstab-im-totholz-stil).
+
+*Wie beides in Benutzung aussieht, zeigt die [Fotostory](fotostory.html).*
 
 ## Schnellstart
 

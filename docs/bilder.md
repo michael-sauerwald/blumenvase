@@ -11,6 +11,8 @@ title: Bilder
 
 ![Größter Topf mit Sockel](renders/groesster_topf_mit_sockel.png)
 
+![Kletterpflanze am Totholz-Moosstab](story/4a.jpg)
+
 ![Knollenbox mit Gitter](renders/knollenbox_mit_gitter.png)
 
 ![Set-Aufstellung](renders/set_aufstellung.png)

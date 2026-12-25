@@ -82,6 +82,63 @@ def big_scene(M=None,empty=False):
     if not empty: plant(28,0,175,4,250,160,380,M,seed=3)
     return M
 
+def mat_kletterblatt():
+    # Herzblatt: sattes Grün mit heller Mittelrippe und angedeuteten Fiederadern
+    m=bpy.data.materials.new('Kletterblatt'); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; b=n['Principled BSDF']
+    tc=n.new('ShaderNodeTexCoord'); sx=n.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Object'],sx.inputs[0])
+    def math_(op,a,b2):
+        k=n.new('ShaderNodeMath'); k.operation=op
+        for i,v in enumerate((a,b2)):
+            if v is None: continue
+            if isinstance(v,(int,float)): k.inputs[i].default_value=v
+            else: l.new(v,k.inputs[i])
+        return k.outputs[0]
+    ax=math_('ABSOLUTE',sx.outputs[0],None)
+    rib=math_('LESS_THAN',ax,0.0008)
+    side=math_('GREATER_THAN',math_('SINE',math_('MULTIPLY',math_('SUBTRACT',sx.outputs[1],math_('MULTIPLY',ax,0.8)),420),None),0.985)
+    f=math_('MAXIMUM',rib,math_('MULTIPLY',side,0.35))
+    nz=n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=30
+    c1=n.new('ShaderNodeMix'); c1.data_type='RGBA'; c1.inputs[6].default_value=(0.025,0.10,0.022,1); c1.inputs[7].default_value=(0.055,0.17,0.035,1); l.new(nz.outputs['Fac'],c1.inputs[0])
+    c2=n.new('ShaderNodeMix'); c2.data_type='RGBA'; c2.inputs[7].default_value=(0.20,0.34,0.12,1)
+    l.new(f,c2.inputs[0]); l.new(c1.outputs[2],c2.inputs[6]); l.new(c2.outputs[2],b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value=0.35; b.inputs['Specular IOR Level'].default_value=0.35
+    return m
+def herzblatt(L,W,mat):
+    # Herzform wie Philodendron hederaceum, Stielansatz im Ursprung, Spitze in +y
+    ctrl=[(0,L),(0.10*W,0.80*L),(0.34*W,0.50*L),(0.50*W,0.18*L),(0.46*W,-0.08*L),(0.28*W,-0.20*L),(0.07*W,-0.09*L),(0,0),
+          (-0.07*W,-0.09*L),(-0.28*W,-0.20*L),(-0.46*W,-0.08*L),(-0.50*W,0.18*L),(-0.34*W,0.50*L),(-0.10*W,0.80*L)]
+    # Blattmitte liegt vor dem Stielansatz, damit die Herzbucht offen bleibt
+    ol=catmull(ctrl,10); c=(0,0.15*L); nr=12; V=[(0,c[1],0)]; F=[]; m=len(ol)
+    for k in range(1,nr+1):
+        for (x,y) in ol: V.append((x*k/nr,c[1]+(y-c[1])*k/nr,0))
+    V=[(x*MM,y*MM,(0.22*abs(x)-0.16*L*max(y/L,0)**2)*MM) for x,y,_ in V]
+    for i in range(m): F.append((0,1+i,1+(i+1)%m))
+    for k in range(nr-1):
+        for i in range(m):
+            a0=1+k*m+i; a1=1+k*m+(i+1)%m; F.append((a0,a1,a1+m,a0+m))
+    o=mesh_obj('herzblatt',V,F,mat); sol=o.modifiers.new('sol','SOLIDIFY'); sol.thickness=0.0005
+    return o
+def rohr(pts,r,mat):
+    cu=bpy.data.curves.new('trieb','CURVE'); cu.dimensions='3D'; cu.use_fill_caps=True; cu.bevel_depth=r*MM; cu.bevel_resolution=3
+    sp=cu.splines.new('POLY'); sp.points.add(len(pts)-1)
+    for i,p in enumerate(pts): sp.points[i].co=(p[0]*MM,p[1]*MM,p[2]*MM,1)
+    sp.use_smooth=True
+    o=bpy.data.objects.new('trieb',cu); bpy.context.collection.objects.link(o); o.data.materials.append(mat)
+def kletterpflanze(z0,z1,n,leaf0,leaf1,M,Mr,r=34,a0=-2.4,turns=0.8,seed=1):
+    # Trieb windet sich am Moosstab hoch; an jedem Knoten ein Blatt (nach oben größer) und Luftwurzeln zum Stab
+    rnd=random.Random(seed); Mb=mat_kletterblatt()
+    def at(t):
+        a=a0+turns*2*math.pi*t; return a,(r*math.cos(a),r*math.sin(a),z0+(z1-z0)*t)
+    rohr([(r*1.5*math.cos(a0),r*1.5*math.sin(a0),z0-14)]+[at(i/60)[1] for i in range(61)],3.0,M['stiel'])
+    for i in range(n):
+        t=(i+0.5)/n; a,p=at(t); L=(leaf0+(leaf1-leaf0)*t)*rnd.uniform(0.92,1.06)
+        out=a+(0.75 if i%2 else -0.75)+rnd.uniform(-0.2,0.2); d=Vector((math.cos(out),math.sin(out),0)); reach=L*rnd.uniform(0.55,0.75)
+        P=Vector(p); q=P+d*reach+Vector((0,0,reach*0.75)); mid=P+d*reach*0.35+Vector((0,0,reach*0.6))
+        rohr([(P*(1-s)**2+mid*2*s*(1-s)+q*s*s) for s in [k/12 for k in range(13)]],1.6,M['stiel'])
+        lf=herzblatt(L,L*0.82,Mb); lf.rotation_euler=(math.radians(-rnd.uniform(48,64)),rnd.uniform(-.15,.15),out-math.pi/2+rnd.uniform(-.15,.15)); lf.location=q*MM
+        for j in range(2):
+            root((p[0],p[1],p[2]-2),(-math.cos(a)*0.6+rnd.uniform(-.5,.5),-math.sin(a)*0.6+rnd.uniform(-.5,.5),-0.6),rnd.uniform(14,24),Mr,thick=0.7,seed=seed*100+i*5+j)
+
 def cam(loc,target,lens=50,f=5.6):
     c=bpy.context.scene.camera; c.location=Vector(loc); c.data.lens=lens
     c.rotation_euler=(Vector(target)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
@@ -124,8 +181,17 @@ elif SHOT=='3b':
     wall_roots(110,30,95,20,Mr,seed=5); knolle(0,0,95,13,M); plant(0,0,100,3,130,85,210,M,seed=12)
     stl_obj(S+'08_steckeetikett.stl',M['etikett'],(-30,-25,45),(math.radians(90),0,math.radians(15)))
     scene_common((0.22,-0.62,0.30),(0,0,0.15),lens=38)
-elif SHOT=='4a':
-    big_scene(); scene_common((0.55,-1.2,0.55),(0,0,0.26),lens=35)
+elif SHOT=='4a':  # Kletterpflanze am verlängerten Totholz-Moosstab im Topf Ø180
+    M=materials(); Mr=mat_root(); W=MS
+    holz=mat_noise('Totholz',(0.06,0.035,0.018),(0.24,0.15,0.075),60,0.75,0.25)
+    manifold_obj('topf',hollow_pot(180,220,6,lip=3),M['petg'],smooth=False)
+    stl_obj(S+'07_moosstabfuss_D140_stab40.stl',M['petg'],(0,0,1.2))
+    stl_obj(W+'18_moosstab_verlaengerung_PLAwood.stl',holz,(0,0,4.2))
+    stl_obj(W+'17_moosstab_kopfstueck_lang_PLAwood.stl',holz,(0,0,4.2+195))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=19.8*MM,depth=0.39,location=(0,0,0.24)); bpy.context.object.data.materials.append(M['moos'])
+    fill(180,1.1,1.2,40,30,175,M); wall_roots(180,50,170,30,Mr,seed=8)
+    kletterpflanze(178,445,9,85,150,M,Mr,seed=3)
+    scene_common((0.45,-1.15,0.50),(0,0,0.25),lens=38)
 elif SHOT=='4b':  # Stabfuß beim Befüllen
     big_scene(empty=True); scene_common((0.25,-0.45,0.40),(0,0,0.07),lens=40); cam((0.25,-0.45,0.40),(0,0,0.07),40,8)
 elif SHOT=='5a':  # Totholz-Moosstab (kurz) im Topf Ø140
@@ -141,7 +207,7 @@ elif SHOT=='5a':  # Totholz-Moosstab (kurz) im Topf Ø140
     for i in range(9):   # Luftwurzeln klettern am Stamm hoch und in die Öffnungen
         a=rnd.uniform(0,2*math.pi); z=rnd.uniform(110,165)
         root((27*math.cos(a),27*math.sin(a),z),(-math.sin(a)*0.4,math.cos(a)*0.4,-1),rnd.uniform(20,40),Mr,thick=0.7,seed=40+i)
-    plant(38,25,95,4,120,80,200,M,seed=12)
+    kletterpflanze(98,185,5,60,85,M,Mr,a0=-0.75,turns=0.22,seed=12)
     scene_common((0.16,-0.55,0.26),(0,0,0.13),lens=42); cam((0.16,-0.55,0.26),(0,0,0.13),42,8)
 elif SHOT=='5b':  # Baukasten: Fuß + Verlängerung + Kopfstück
     M=materials(); W=MS
