@@ -48,7 +48,11 @@ import {STLLoader} from 'three/addons/loaders/STLLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const RAW='https://raw.githubusercontent.com/michael-sauerwald/blumenvase/main/';
 const el=document.getElementById('stage3d'), info=document.getElementById('info');
-const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(devicePixelRatio); el.appendChild(r.domElement);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(devicePixelRatio);
+// Größe hängt nur am Container, nie an der Canvas (sonst wächst die Fläche auf dem Handy endlos), auch mit älterem CSS aus dem Cache
+Object.assign(r.domElement.style,{display:'block',width:'100%',height:'100%'}); el.style.overflow='hidden';
+el.parentElement.querySelectorAll(':scope>*').forEach(c=>c.style.minWidth='0');
+el.appendChild(r.domElement);
 r.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene(); scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(35,1,1,5000); const ctl=new OrbitControls(cam,r.domElement); ctl.enableDamping=true; ctl.autoRotate=true; ctl.autoRotateSpeed=1.2;
