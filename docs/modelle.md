@@ -5,7 +5,7 @@ title: 3D-Modelle
 
 # 3D-Modelle
 
-Klicke links auf ein Teil. Mit der Maus drehst du es, mit dem Mausrad zoomst du. Der Download-Link lädt die STL-Datei für Bambu Studio.
+Wähle ein Teil aus der Liste. Mit der Maus oder einem Finger drehst du es, mit dem Mausrad oder zwei Fingern zoomst du. Der Download-Link lädt die STL-Datei für Bambu Studio.
 
 <div class="viewer">
 <ul id="list">
@@ -56,8 +56,15 @@ scene.add(new THREE.HemisphereLight(0xfff8e8,0x8a6a3f,0.8)); const d=new THREE.D
 const glass=new THREE.MeshPhysicalMaterial({color:0xe8f4f8,metalness:0,roughness:0.08,transmission:0.92,thickness:1.5,ior:1.55,transparent:true,side:THREE.DoubleSide});
 const wood=new THREE.MeshStandardMaterial({color:0x8a5a32,roughness:0.7});
 let mesh; const loader=new STLLoader();
-function size(){const w=el.clientWidth,h=el.clientHeight; r.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix();}
-addEventListener('resize',size); size();
+let fit=null;
+function frame(){ // Kamera so weit zurück, dass das ganze Teil in Breite und Höhe ins Bild passt
+  if(!fit) return; const v=THREE.MathUtils.degToRad(cam.fov)/2, h=Math.atan(Math.tan(v)*cam.aspect);
+  const dist=fit.radius/Math.sin(Math.min(v,h))*1.15;
+  ctl.target.copy(fit.center); cam.position.copy(fit.center).addScaledVector(new THREE.Vector3(1.6,1.1,1.9).normalize(),dist);
+  cam.near=dist/100; cam.far=dist*10; cam.updateProjectionMatrix(); ctl.update();
+}
+function size(){const w=el.clientWidth,h=el.clientHeight; if(!w||!h) return; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); frame();}
+new ResizeObserver(size).observe(el); size();
 function load(li){
   document.querySelectorAll('#list li').forEach(x=>x.classList.toggle('on',x===li));
   info.textContent='lädt …';
@@ -65,8 +72,8 @@ function load(li){
     if(mesh){scene.remove(mesh);mesh.geometry.dispose();}
     g.computeVertexNormals(); g.rotateX(-Math.PI/2); g.computeBoundingBox(); const b=g.boundingBox, c=new THREE.Vector3(); b.getCenter(c); g.translate(-c.x,-b.min.y,-c.z);
     mesh=new THREE.Mesh(g,li.dataset.wood==='1'?wood:glass); scene.add(mesh);
-    const s=new THREE.Vector3(); b.getSize(s); const m=Math.max(s.x,s.y,s.z);
-    ctl.target.set(0,s.y/2,0); cam.position.set(m*1.6,m*1.1,m*1.9); ctl.update();
+    const s=new THREE.Vector3(); b.getSize(s);
+    fit={center:new THREE.Vector3(0,s.y/2,0),radius:s.length()/2}; frame();
     info.innerHTML=`${li.textContent} · ${s.x.toFixed(0)} × ${s.z.toFixed(0)} × ${s.y.toFixed(0)} mm · <a href="${RAW}${li.dataset.f}" download>STL herunterladen</a>`;
   },undefined,()=>info.textContent='Konnte das Modell nicht laden.');
 }
