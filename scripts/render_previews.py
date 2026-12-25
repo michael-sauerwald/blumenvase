@@ -1,3 +1,8 @@
+"""Einfache Vorschaubilder der STLs (matplotlib) nach docs/img/<STL-Name>.png.
+
+Aufruf: python render_previews.py REPO_ORDNER [NAMENSTEIL ...]
+Mit Namensteilen nur passende Modelle, z. B.: python render_previews.py . 07_ 19_
+"""
 import sys, glob, os, numpy as np, trimesh, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
@@ -15,4 +20,5 @@ def render(stl,png,wood=False):
     d=mx-mn; ax.set_title(f"{os.path.basename(stl)[:-4]}\n{d[0]:.0f} × {d[1]:.0f} × {d[2]:.0f} mm",fontsize=9)
     fig.savefig(png,bbox_inches='tight',facecolor='white'); plt.close(fig)
 for stl in sorted(glob.glob(sys.argv[1]+'/models/*/*.stl')):
+    if sys.argv[2:] and not any(s in os.path.basename(stl) for s in sys.argv[2:]): continue
     out=f"{sys.argv[1]}/docs/img/{os.path.basename(stl)[:-4]}.png"; render(stl,out,'PLAwood' in stl); print(out)

@@ -1,2 +1,10 @@
 __pycache__/
 *.pyc
+.venv/
+
+# Lokale Doku-Vorschau (Jekyll)
+_site/
+.jekyll-cache/
+.bundle/
+vendor/
+Gemfile.lock

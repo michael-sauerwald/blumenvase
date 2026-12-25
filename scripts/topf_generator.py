@@ -1,3 +1,9 @@
+"""Einfacher glatter Topf (Vollkörper für den Vasenmodus), ohne Sicken.
+
+Aufruf: python topf_generator.py DURCHMESSER HOEHE BODENRADIUS AUSGABE.stl
+Der Testzylinder in models/toepfe entsteht mit: 60 50 3
+Die Töpfe Ø140 und Ø180 mit Sicken kommen aus set_generator.py.
+"""
 import numpy as np, struct, sys, math
 def revolve(profile, n=360):
     # profile: list of (r,z) from axis bottom to axis top; first and last r==0
