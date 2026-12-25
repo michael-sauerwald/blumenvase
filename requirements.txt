@@ -1,0 +1,7 @@
+# Für Generatoren, Vorschaubilder und scripts/check.py.
+# Feste Versionen: Damit entstehen die STLs in models/ Byte für Byte neu (geprüft mit Python 3.13).
+numpy==2.5.5
+manifold3d==4.0.0
+trimesh==5.2.6
+networkx==3.7      # braucht trimesh für split() im Moosstab-Generator
+matplotlib==3.11.2

@@ -1,3 +1,11 @@
+"""Set-Teile 01-15, Töpfe Ø140/Ø180 und Versteifungs-Varianten.
+
+Gefäße sind Vollkörper: Der Slicer macht im Vasenmodus daraus eine Wand.
+Welche Datei mit welchen Maßen entsteht, steht in den save(...)-Zeilen am Ende.
+Kein import möglich, das Skript schreibt beim Laden sofort Dateien.
+
+Aufruf: python set_generator.py SET_ORDNER [TOEPFE_ORDNER [VARIANTEN_ORDNER]]
+"""
 import math, sys
 import numpy as np, trimesh, manifold3d
 from manifold3d import Manifold, CrossSection
