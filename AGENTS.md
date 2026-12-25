@@ -108,7 +108,6 @@ python scripts/blender/innenring.py models/varianten docs/img/innenringe.png 96
 - Texte, Kommentare und Commits auf Deutsch, in einfachen, ganzen Sätzen.
 - **Alocasia** wächst aus Knollen und klettert nicht. Zu ihr gehören Knollenbox, Einzelbecher, Zwischentopf und bei schweren Blättern die Blattstütze. Sie braucht **keinen Moosstab**.
 - Der **Moosstab** ist für kletternde Pflanzen mit Luftwurzeln, etwa Monstera, Efeutute oder kletternde Philodendren. Die Töpfe passen für beide Gruppen.
-- Einige ältere Bilder zeigen eine Alocasia mit Stab (`r1.py`, Shot `5a` in `story.py`). Das ist kein Vorbild für neue Texte oder Bilder.
 - Die Gefäße haben keine Abflusslöcher: unten Steine als Reservoir, darüber Moos.
 - Renderings immer als Visualisierung kennzeichnen, nie als Foto ausgeben.
 - Schätzwerte und nicht getestete Druckwerte als solche benennen. Neue Maße oder Druckergebnisse nicht erfinden, sondern nachfragen.
