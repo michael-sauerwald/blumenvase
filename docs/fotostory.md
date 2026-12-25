@@ -3,7 +3,9 @@ layout: default
 title: Fotostory
 ---
 
-# Fotostory: Vom Knöllchen zur Pflanze
+# Fotostory
+
+Die Tafeln I bis IV begleiten eine **Alocasia** von der Knolle bis zum Endtopf. Tafel V zeigt den **Moosstab** für Kletterpflanzen.
 
 > Alle Bilder auf dieser Seite sind **computergenerierte Visualisierungen** (Blender/Cycles) der gedruckten Teile in Benutzung, keine Fotos. Knollen, Wurzeln, Moos und Blätter sind vereinfacht nachgebildet.
 
@@ -40,9 +42,8 @@ title: Fotostory
 <div class="plate">
 <div class="num">Tafel IV · Stadium maturum</div>
 <h2>Der Endtopf</h2>
-<figure><img src="story/4a.jpg" alt="Endtopf mit Moosstab"><figcaption><b>Ausgewachsen.</b> Die Pflanze steht im Ø180-Topf, der Moosstab steckt im Stabfuß am Boden. Unten liegen Steine als Reservoir, darüber Moos, und die Wurzeln sind an der ganzen Wand zu sehen.</figcaption></figure>
+<figure><img src="renders/grosser_topf_alocasia.png" alt="Alocasia im Endtopf"><figcaption><b>Ausgewachsen.</b> Die Alocasia steht frei im Ø180-Topf, nur eine Blattstütze hält ein schweres Blatt. Unten liegen Steine als Reservoir, darüber Moos.</figcaption></figure>
 <div class="details">
-<figure><img src="story/4b.jpg" alt="Stabfuß beim Befüllen"><figcaption><b>Beim Befüllen.</b> Zuerst kommt der Stabfuß auf den Boden und der Moosstab in seine Hülse, dann die erste Lage Steine. Später liegt die Platte ganz unter den Steinen, und deren Gewicht hält den Stab aufrecht. Durch die Löcher fließt das Wasser.</figcaption></figure>
 <figure><img src="renders/groesster_topf_mit_sockel.png" alt="Größter Topf mit Sockel"><figcaption><b>Die große Variante.</b> Ø240 mit Holzsockel und Randring für richtig große Exemplare.</figcaption></figure>
 </div>
 </div>
@@ -50,8 +51,10 @@ title: Fotostory
 <div class="plate">
 <div class="num">Tafel V · Truncus putridus</div>
 <h2>Der Totholz-Moosstab</h2>
-<figure><img src="story/5a.jpg" alt="Topf Ø140 mit Totholz-Moosstab"><figcaption><b>Der kurze Stab im Topf Ø140.</b> Das Kopfstück steckt im kleinen Fuß unter den Steinen und ist innen mit Moos gefüllt. Die ersten Luftwurzeln legen sich an die Borke und wachsen durch die Schlitze hinein.</figcaption></figure>
+<figure><img src="story/4a.jpg" alt="Kletterpflanze am langen Totholz-Moosstab"><figcaption><b>Klettern im Topf Ø180.</b> Ein Philodendron wächst am verlängerten Stab nach oben. Nach oben hin werden die Blätter größer.</figcaption></figure>
 <div class="details">
+<figure><img src="story/5a.jpg" alt="Junge Kletterpflanze am kurzen Totholz-Moosstab"><figcaption><b>Der Anfang im Topf Ø140.</b> Das kurze Kopfstück steckt im kleinen Fuß unter den Steinen und ist innen mit Moos gefüllt. Die ersten Luftwurzeln legen sich an die Borke und wachsen durch die Schlitze hinein.</figcaption></figure>
+<figure><img src="story/4b.jpg" alt="Stabfuß beim Befüllen"><figcaption><b>Beim Befüllen.</b> Zuerst kommt der Stabfuß auf den Boden und der Stab in seine Hülse (hier ein gekaufter Gitterstab mit Ø40), dann die erste Lage Steine. Später liegt die Platte ganz unter den Steinen, und deren Gewicht hält den Stab aufrecht. Durch die Löcher fließt das Wasser.</figcaption></figure>
 <figure><img src="story/5b.jpg" alt="Baukasten Moosstab"><figcaption><b>Er wächst mit.</b> Links das kurze Kopfstück im Fuß Ø110 für den Topf Ø140. Rechts der Ausbau für später: Verlängerung im großen Fuß, oben drauf das lange Kopfstück. Alle Teile stecken mit dem gleichen Zapfen Ø40 ineinander.</figcaption></figure>
 </div>
 </div>

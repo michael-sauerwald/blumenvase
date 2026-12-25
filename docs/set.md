@@ -3,7 +3,34 @@ layout: default
 title: Set & Ablauf
 ---
 
-## Inhalt
+## Weg A: Alocasia aus der Knolle
+{: #weg-a}
+
+Für Alocasia und andere [Knollenpflanzen](pflanzen.html#knollenbox). Ein Moosstab ist hier nicht nötig.
+
+1. **Knollenbox + Gitter + Deckel:** Unten in der Box steht 1–2 cm Wasser als Reservoir. Darüber liegt auf 6 Füßen (25 mm) das **Knollengitter** mit 7 Ringmulden. Die Knollen liegen in den Ringen auf einer dünnen Schicht Moos oder Perlite, also über dem Wasser und nicht darin, so faulen sie nicht. Die Luftfeuchte steigt aus dem Reservoir auf. Nachgefüllt wird durch das **Gießrohr** am Rand, ohne die Knollen zu stören. Temperatur 22–26 °C. Am Anfang alle Lüftungslöcher mit Stopfen schließen und sie nach und nach öffnen, sobald Blätter kommen.
+2. **Einzelbecher + Deckel:** Wenn Wurzeln und das erste Blatt da sind, kommt jede Knolle einzeln in einen Becher. Durch die Wand sieht man die Wurzeln.
+3. **Zwischentopf Ø110**, danach **Topf Ø140**, **Ø180** oder **Ø240**, je nach Art.
+4. **Blattstütze** bei schweren Blättern dazustecken. Alocasia klettert nicht und wächst deshalb auch nicht an einem Moosstab fest.
+5. **Etiketten** für Sorte und Datum.
+
+## Weg B: Kletterpflanzen am Moosstab
+{: #weg-b}
+
+Für Monstera, Philodendron, Efeutute und andere [Pflanzen mit Luftwurzeln](pflanzen.html#moosstab). Knollenbox und Gitter brauchst du dafür nicht.
+
+1. **Moosstab-Fuß** auf den Topfboden legen: im Topf Ø140 den kleinen Fuß 19 (Ø110), ab Ø180 den Fuß 07. Die Löcher lassen das Wasser durch.
+2. **[Totholz-Moosstab](#moosstab-im-totholz-stil)** mit feuchtem Sphagnum füllen und in den Fuß stecken.
+3. **Steine und Moos** einfüllen. Das Gewicht der Steine hält den Fuß und damit den Stab aufrecht.
+4. **Pflanze** dicht an den Stab setzen, die Knoten mit den Luftwurzeln zum Stab drehen und den Trieb locker anbinden.
+5. **Moos im Stab feucht halten**, am besten von oben gießen. Nur dann wachsen die Wurzeln ein.
+6. **Verlängern**, sobald der Trieb oben ankommt.
+
+## Wasserreservoir
+
+Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserreservoir hinein, darüber Moos. Der Wasserstand ist durch die Wand sichtbar und sollte unter dem Moos bleiben.
+
+## Alle Teile
 
 | Teil | Datei | Maße (mm) | Druckart |
 |---|---|---|---|
@@ -32,16 +59,6 @@ title: Set & Ablauf
 | 20 Moosstab-Adapter +5 cm | [20_moosstab_adapter_plus50.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/20_moosstab_adapter_plus50.stl) | Ø47 × 90 | normal, PETG |
 | 20 Moosstab-Adapter +7 cm | [20_moosstab_adapter_plus70.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/20_moosstab_adapter_plus70.stl) | Ø47 × 110 | normal, PETG |
 | 20 Moosstab-Adapter +9 cm | [20_moosstab_adapter_plus90.stl](https://github.com/michael-sauerwald/blumenvase/raw/main/models/moosstab/20_moosstab_adapter_plus90.stl) | Ø47 × 130 | normal, PETG |
-
-## Ablauf: Knolle → Pflanze
-
-1. **Knollenbox + Gitter + Deckel:** Unten in der Box steht 1–2 cm Wasser als Reservoir. Darüber liegt auf 6 Füßen (25 mm) das **Knollengitter** mit 7 Ringmulden. Die Knollen liegen in den Ringen auf einer dünnen Schicht Moos oder Perlite, also über dem Wasser und nicht darin, so faulen sie nicht. Die Luftfeuchte steigt aus dem Reservoir auf. Nachgefüllt wird durch das **Gießrohr** am Rand, ohne die Knollen zu stören. Temperatur 22–26 °C. Am Anfang alle Lüftungslöcher mit Stopfen schließen und sie nach und nach öffnen, sobald Blätter kommen.
-2. **Einzelbecher + Deckel:** Wenn Wurzeln und das erste Blatt da sind, kommt jede Knolle einzeln in einen Becher. Durch die Wand sieht man die Wurzeln.
-3. **Zwischentopf Ø110** und danach **Topf Ø140** oder **Ø180**.
-4. **Moosstab-Fuß** unter die Steine am Topfboden legen. Er hält den Moosstab aufrecht, die Löcher lassen das Wasser durch. Im Topf Ø140 nimmst du den kleinen Fuß 19 (Ø110), ab Ø180 den Fuß 07. Hinein kommt der [Totholz-Moosstab](#moosstab-im-totholz-stil), der mit der Pflanze mitwächst.
-5. **Etiketten** für Sorte und Datum. Die **Blattstütze** ist für schwere Blätter, denn Alocasia rankt nicht.
-
-Die Gefäße haben keine Löcher. Unten kommt eine Schicht Steine als Wasserreservoir hinein, darüber Moos. Der Wasserstand ist durch die Wand sichtbar und sollte unter dem Moos bleiben.
 
 ## Vorschaubilder
 
@@ -107,7 +124,7 @@ Eine einzelne Wand von 1,1 mm ist bei 24 cm Durchmesser und nassem Moos die Schw
 
 ![Totholz-Moosstab: kurz im kleinen Fuß und lang mit Verlängerung](story/5b.jpg)
 
-Der Moosstab sieht aus wie ein morscher, hohler Stamm und wird aus **PLA Wood** gedruckt. Die Borke ist in Leisten und Platten zerbrochen. In allen Furchen sitzen versetzte Schlitze, dazu kommen große Faulfenster und Astlöcher. Gut 30 % der Wand sind offen, ähnlich wie bei einem gekauften Gittermoosstab, damit Luftwurzeln hineinwachsen und das Moos atmet.
+Er ist für [Kletterpflanzen](pflanzen.html#moosstab) gedacht, nicht für Alocasien. Der Moosstab sieht aus wie ein morscher, hohler Stamm und wird aus **PLA Wood** gedruckt. Die Borke ist in Leisten und Platten zerbrochen. In allen Furchen sitzen versetzte Schlitze, dazu kommen große Faulfenster und Astlöcher. Gut 30 % der Wand sind offen, ähnlich wie bei einem gekauften Gittermoosstab, damit Luftwurzeln hineinwachsen und das Moos atmet.
 
 **Baukasten:** Jedes Teil hat unten einen Zapfen Ø40 × 40 mm. Er passt in beide Füße (07 und 19) und genauso in die Bohrung jedes anderen Stücks. Eine 45°-Fase dient als Anschlag.
 
