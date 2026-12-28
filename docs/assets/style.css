@@ -100,3 +100,7 @@ td a,td code,p code,li code{overflow-wrap:anywhere}
 .plant dt{font-variant:small-caps;letter-spacing:.05em;color:var(--green)}
 .plant dd{margin:0}
 .plant .note{font-style:italic;color:var(--sepia);font-size:15px;line-height:1.4}
+.plant figure{margin:-14px -18px 12px}
+.plant figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:0;border-bottom:1px solid var(--rule);padding:0;box-shadow:none}
+.plant figcaption{padding:4px 18px 0;font-size:13px;line-height:1.35;color:var(--sepia);overflow-wrap:anywhere}
+.plant figcaption a{color:inherit}

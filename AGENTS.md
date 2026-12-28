@@ -20,6 +20,7 @@ python scripts/check.py        # ca. 10 s, ändert nichts im Repo
 | `models/` | erzeugte STLs | nein, immer über den Generator |
 | `docs/*.md`, `docs/_layouts/`, `docs/assets/` | Doku-Seiten, Menü und Design | ja |
 | `docs/img/<STL-Name>.png` | Vorschaubilder aus `scripts/render_previews.py` | nein |
+| `docs/img/pflanzen/` | echte Fotos von Wikimedia Commons für `docs/pflanzen.md`. Nur freie Lizenzen (CC0, CC BY, CC BY-SA, gemeinfrei), Urheber und Lizenz stehen unter jedem Bild | ja |
 | `docs/renders/`, `docs/story/` | Blender-Bilder aus `scripts/blender/` | nein |
 | `docs/img/`: `innenringe`, `varianten_versteifung`, `testplatte_wandstaerken`, `uebersicht` | Einzelbilder, die `render_previews.py` nicht erzeugt | nein |
 
